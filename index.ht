@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Chemistry 完整溫習手冊</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #b91c1c;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --ink: #f8fafc;
+      --ink-muted: #94a3b8;
+      --border: #334155;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --danger: #f87171;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header.site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn.danger { border-color: color-mix(in srgb, var(--danger) 45%, transparent); color: var(--danger); }
+
+    .mastery-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent);
+    }
+
+    .mastery-badge {
+      color: var(--ok);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 84px;
+      height: 7px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ok) 18%, transparent);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      transition: width 0.25s ease;
+    }
+
+    .confirm-bar {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 0;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1 1 230px;
+      max-width: 340px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    main { padding: 20px 0 52px; }
+    .topics-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .accordion-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    .accordion-trigger {
+      flex: 1;
+      text-align: left;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .topic-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .topic-title { margin: 0; font-size: 16.5px; font-weight: 700; }
+    .topic-summary { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-muted); }
+
+    .mastery-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mastery-btn.done {
+      background: var(--ok-soft);
+      border-color: color-mix(in srgb, var(--ok) 40%, transparent);
+      color: var(--ok);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .accordion[data-open="true"] .accordion-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+    }
+
+    .box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .box.eq { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
+    .box.pitfall { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 28%, transparent); }
+    .box.tip { background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 25%, transparent); }
+
+    .box h4 { margin: 0 0 6px; font-size: 12.5px; letter-spacing: 0.03em; }
+    .box ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 4px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-head h2 { margin: 0; font-size: 17px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+    .trap { color: var(--danger); font-weight: 500; }
+    .hidden { display: none !important; }
+
+    .empty {
+      text-align: center;
+      padding: 40px 18px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink-muted);
+    }
+
+    .section-stack { display: flex; flex-direction: column; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; padding: 16px; }
+
+    .subcard {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      padding: 14px 16px;
+    }
+
+    .subcard h3 { margin: 0 0 8px; font-size: 15px; color: var(--accent); }
+    .subcard ol, .subcard ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 5px; }
+
+    .drill-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .drill-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+    .drill-select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 13px; }
+
+    .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .q-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--ink-muted); }
+    .q-prompt { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+    .mc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .mc-btn { text-align: left; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink); font-size: 13.5px; cursor: pointer; }
+    .mc-btn.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .mc-btn.wrong { background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: var(--danger); color: var(--danger); font-weight: 600; }
+
+    .calc-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .calc-input { flex: 1 1 200px; max-width: 280px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 13.5px; }
+
+    .ms-box { margin-top: 12px; padding: 12px 14px; border-radius: 8px; border-left: 3px solid var(--accent); background: var(--accent-soft); font-size: 13px; }
+    .ms-box ol { margin: 6px 0 0; padding-left: 18px; }
+
+    .ref-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface-alt); }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted); font-size: 12.5px; font-weight: 500; cursor: pointer; }
+    .chip-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+
+    .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.25); vertical-align: -1px; margin-right: 6px; }
+    .pathway-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; padding: 16px; }
+    .pathway-card { border: 1px solid var(--border); border-radius: 8px; background: var(--surface-alt); padding: 12px 14px; font-size: 13px; }
+    .pathway-card h4 { margin: 0 0 6px; font-size: 14px; color: var(--accent); }
+    .pathway-card ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+    .print-only-header { display: none; }
+
+    @media print {
+      .no-print, .toolbar, .confirm-bar { display: none !important; }
+      .print-only-header { display: block; margin-bottom: 14px; border-bottom: 2px solid #0f172a; padding-bottom: 8px; }
+      .accordion-body { display: grid !important; }
+      .ms-box { display: block !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+      .accordion, .card, .q-card, .subcard { box-shadow: none !important; break-inside: avoid; }
+      section.hidden { display: block !important; margin-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="print-only-header">
+        <strong>HKDSE Chemistry 完整溫習手冊（列印版）</strong> — 必修（Topics 1–12）與選修（Topics 13–15）
+      </div>
+      <div class="header-row">
+        <div>
+          <h1>HKDSE Chemistry 完整溫習手冊</h1>
+          <p>必修部分（Topics 1–12）與選修部分（Topics 13–15）重點整理、答題技巧、歷屆風格練習與扣分陷阱</p>
+        </div>
+        <div class="controls no-print">
+          <div class="mastery-cluster" title="課題掌握進度">
+            <span id="mastery-badge" class="mastery-badge">已掌握 0 / 15</span>
+            <div class="progress-track" aria-hidden="true"><div id="mastery-bar" class="progress-fill"></div></div>
+          </div>
+          <span id="drill-badge" class="btn" aria-live="polite">練習得分 0 / 20</span>
+          <button id="theme-toggle-btn" type="button" class="btn" aria-pressed="false">深色模式</button>
+          <button id="expand-all" type="button" class="btn">全部展開</button>
+          <button id="collapse-all" type="button" class="btn">全部收合</button>
+          <button id="reset-progress-btn" type="button" class="btn danger">重設進度</button>
+          <button id="print-btn" type="button" class="btn">列印 / PDF</button>
+        </div>
+      </div>
+      <div id="reset-confirm-bar" class="confirm-bar hidden no-print" role="alert">
+        <span>確定要清除所有課題掌握度與練習作答紀錄嗎？此操作無法復原。</span>
+        <div class="controls">
+          <button id="confirm-reset-btn" type="button" class="btn danger">確認清除</button>
+          <button id="cancel-reset-btn" type="button" class="btn">取消</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar no-print">
+    <div class="container toolbar-row">
+      <input id="search-input" class="search-input" type="search" placeholder="搜尋課題、試劑、方程式、題目或陷阱..." aria-label="搜尋化學筆記" />
+      <div id="category-tabs" class="tabs" role="tablist">
+        <button class="tab-btn" data-tab="all" role="tab" aria-selected="true">全部 (15)</button>
+        <button class="tab-btn" data-tab="compulsory" role="tab" aria-selected="false">必修部分 (1–12)</button>
+        <button class="tab-btn" data-tab="elective" role="tab" aria-selected="false">選修部分 (13–15)</button>
+        <button class="tab-btn" data-tab="formulas" role="tab" aria-selected="false">公式與扣分位</button>
+        <button class="tab-btn" data-tab="reference" role="tab" aria-selected="false">定性與有機速查</button>
+        <button class="tab-btn" data-tab="practice" role="tab" aria-selected="false">練習與操卷 (18)</button>
+        <button class="tab-btn" data-tab="techniques" role="tab" aria-selected="false">答題技巧</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="topics-panel">
+      <div id="topics-container" class="topics-list"></div>
+      <div id="empty-state" class="empty hidden">找不到符合條件的化學課題，請嘗試其他關鍵字。</div>
+    </section>
+
+    <section id="formulas-panel" class="card hidden">
+      <div class="card-head">
+        <h2>核心公式與常犯陷阱（Formulas &amp; Pitfalls）</h2>
+        <div id="formula-filter-pills" class="filter-pills no-print">
+          <button class="chip-btn active" data-farea="all">全部</button>
+          <button class="chip-btn" data-farea="摩爾與氣體">摩爾與氣體</button>
+          <button class="chip-btn" data-farea="量熱法">量熱法</button>
+          <button class="chip-btn" data-farea="法拉第電解">法拉第電解</button>
+          <button class="chip-btn" data-farea="ICE 平衡">ICE 平衡</button>
+          <button class="chip-btn" data-farea="比色法">比色法</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>範疇</th>
+              <th>核心公式 / 關係</th>
+              <th>適用條件與單位</th>
+              <th>常見扣分陷阱</th>
+            </tr>
+          </thead>
+          <tbody id="formulas-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reference-panel" class="section-stack hidden">
+      <div class="card">
+        <div class="ref-toolbar no-print">
+          <div>
+            <h2 style="margin:0;font-size:17px;">定性與有機速查表（Qualitative &amp; Organic Reference）</h2>
+          </div>
+          <div id="ref-filter-pills" class="filter-pills">
+            <button class="chip-btn active" data-ref="all">全部</button>
+            <button class="chip-btn" data-ref="cations">陽離子沉澱與焰色</button>
+            <button class="chip-btn" data-ref="anions">陰離子與氣體</button>
+            <button class="chip-btn" data-ref="colors">溶液與氣體顏色</button>
+            <button class="chip-btn" data-ref="organic">有機官能基轉化</button>
+          </div>
+        </div>
+        <div id="ref-ion-wrap" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>類別 / 離子</th>
+                <th>焰色 / 初步檢驗</th>
+                <th>加入 NaOH(aq)（少量 → 過量）</th>
+                <th>加入 NH₃(aq)（少量 → 過量）</th>
+              </tr>
+            </thead>
+            <tbody id="ref-ion-tbody"></tbody>
+          </table>
+        </div>
+        <div id="ref-color-wrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>物種 / 氣體</th>
+                <th>外觀顏色</th>
+                <th>考評常見情境</th>
+              </tr>
+            </thead>
+            <tbody id="ref-color-tbody"></tbody>
+          </table>
+        </div>
+        <div id="ref-organic-wrap" class="pathway-grid hidden"></div>
+      </div>
+    </section>
+
+    <section id="techniques-panel" class="section-stack hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2>考評指令詞與作答策略（Command Words）</h2>
+        </div>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>State / Identify / Name（寫出／辨認）</h3>
+            <ul>
+              <li>直接給出事實、名稱、顏色或化學式，毋須長篇推導。</li>
+              <li>涉及離子或氣體時，須寫明電荷或狀態符號（如 Cu²⁺(aq)、CO₂(g)）。</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>Explain / Account for（解釋／說明原因）</h3>
+            <ul>
+              <li>建立「條件 → 微觀粒子／鍵能變化 → 宏觀現象」因果鏈。</li>
+              <li>避免只寫「因為分子多」，須指明有效碰撞、離子濃度或氫鍵強度。</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>Deduce / Suggest / Compare（推論／建議／比較）</h3>
+            <ul>
+              <li><strong>Deduce：</strong>由數據或現象逐步推理出結論。</li>
+              <li><strong>Suggest：</strong>提出合理實驗方案或替代物料並簡述理據。</li>
+              <li><strong>Compare：</strong>同時寫出兩者的異同與基準（如沸點、電離度）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>核心定量計算藍圖（Calculation Blueprints）</h2>
+        </div>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>滴定分析（Titration）</h3>
+            <ol>
+              <li>計算已知標準溶液摩爾數：n = c × V（V 以 dm³ 計）。</li>
+              <li>按平衡方程式寫出摩爾比，求待測物摩爾數。</li>
+              <li>若曾稀釋，乘回稀釋倍數（V_flask / V_pipette）。</li>
+            </ol>
+          </div>
+          <div class="subcard">
+            <h3>量熱法（Calorimetry）</h3>
+            <ol>
+              <li>求放熱／吸熱量：q = m c ΔT（溶液近似用 c = 4.18 J g⁻¹ K⁻¹）。</li>
+              <li>換算為 kJ 並除以限制反應物摩爾數：|ΔH| = q / n。</li>
+              <li>按放熱（−）或吸熱（+）標示正負號與單位 kJ mol⁻¹。</li>
+            </ol>
+          </div>
+          <div class="subcard">
+            <h3>法拉第電解（Faraday Electrolysis）</h3>
+            <ol>
+              <li>計算總電荷：Q = I × t（t 以秒計）。</li>
+              <li>求電子摩爾數：n(e⁻) = Q / F（F = 96500 C mol⁻¹）。</li>
+              <li>按半方程式電子數求析出物質量或氣體體積。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>定性分析核對表（Qualitative Analysis Checklist）</h2>
+        </div>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>有機轉化核對（Organic Synthesis）</h3>
+            <ul>
+              <li><strong>烯烴 → 醇：</strong>水合（H₃PO₄/heat）或先加 HBr 再水解。</li>
+              <li><strong>1° 醇 → 醛／羧酸：</strong>蒸餾取醛；回流氧化得羧酸（Cr₂O₇²⁻/H⁺）。</li>
+              <li><strong>酯化／水解：</strong>酯化用濃 H₂SO₄ 回流；鹼性水解不可逆（生成羧酸鹽）。</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>定性鑑別核對（Qualitative Analysis）</h3>
+            <ul>
+              <li><strong>Cl⁻/Br⁻/I⁻：</strong>先加稀 HNO₃ 再加 AgNO₃（白／奶黃／黃沉澱）。</li>
+              <li><strong>CO₂：</strong>石灰水變混濁；過量轉清。</li>
+              <li><strong>不飽和鍵：</strong>溴水（有機溶劑）由橙棕轉無色。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>實驗誤差來源、有效數字與數據題模板（Errors, Sig. Fig. &amp; Data Questions）</h2>
+        </div>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>常見實驗誤差與改善（Sources of Error）</h3>
+            <ul>
+              <li><strong>量熱法熱量散失：</strong>改用發泡膠杯加蓋、減少攪拌時間，或以冷卻曲線外推 ΔT_max。</li>
+              <li><strong>滴定殘留與終點：</strong>潤洗滴定管／移液管；近終點逐滴加入並設空白對照。</li>
+              <li><strong>氣體收集溶解：</strong>改用排水集氣（難溶氣體）或針筒／置換法減低 CO₂ 溶解誤差。</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>有效數字與狀態符號核對（Sig. Fig. &amp; State Symbols）</h3>
+            <ul>
+              <li><strong>有效數字：</strong>一般保留 3 位有效數字（3 sig. fig.）；滴定體積記錄至 0.05 cm³。</li>
+              <li><strong>狀態符號：</strong>離子方程式與熱化學方程式須標明 (s)、(l)、(g)、(aq)。</li>
+              <li><strong>中間運算：</strong>保留較多位小數，最後一步才四捨五入。</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>數據題與圖表題作答模板（Data-Based Questions）</h3>
+            <ul>
+              <li><strong>趨勢描述：</strong>先寫總趨勢（隨 X 增加，Y 先升後降），再引數據區間佐證。</li>
+              <li><strong>轉折解釋：</strong>連結微觀機制（如活化能、平衡移動、限制反應物耗盡）。</li>
+              <li><strong>異常點評估：</strong>指出偏離曲線的數據並提出合理操作原因。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice-panel" class="section-stack hidden">
+      <div class="card">
+        <div class="drill-toolbar no-print">
+          <div class="drill-stats">
+            <strong>HKDSE 練習與歷屆風格操卷</strong>
+            <span id="drill-score-text" class="mastery-badge">得分 0 / 20</span>
+            <span id="drill-attempt-text" class="pill">作答 0 / 18</span>
+          </div>
+          <div class="controls">
+            <select id="drill-topic-filter" class="drill-select" aria-label="按課題篩選練習">
+              <option value="all">全部課題（必修 1–12 &amp; 選修 13–15）</option>
+              <option value="compulsory">必修部分（Topics 1–12）</option>
+              <option value="elective">選修部分（Topics 13–15）</option>
+              <option value="t2">Topic 2 微觀世界 I</option>
+              <option value="t4">Topic 4 酸和鹼</option>
+              <option value="t5">Topic 5 化石燃料與碳化合物</option>
+              <option value="t6">Topic 6 微觀世界 II</option>
+              <option value="t7">Topic 7 氧化還原與電解</option>
+              <option value="t8">Topic 8 化學反應與能量</option>
+              <option value="t9">Topic 9 反應速率</option>
+              <option value="t10">Topic 10 化學平衡</option>
+              <option value="t11">Topic 11 碳化合物化學</option>
+              <option value="t12">Topic 12 化學世界的規律</option>
+              <option value="t13">Topic 13 工業化學</option>
+              <option value="t14">Topic 14 物料化學</option>
+              <option value="t15">Topic 15 分析化學</option>
+            </select>
+            <button id="drill-reset-btn" type="button" class="btn">重設作答</button>
+          </div>
+        </div>
+      </div>
+      <div id="drill-container" class="section-stack"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = [
+      { id: 't1', num: 1, group: 'compulsory', title: 'Planet Earth 地球', summary: '大氣與海洋成分、岩石循環、石灰石工業與酸鹼滴定前哨概念。',
+        concepts: ['分餾法（Fractional distillation）分離液態空氣與原油。', '石灰石（CaCO₃）加熱分解生成 CaO，遇水成 Ca(OH)₂。'],
+        equations: ['CaCO₃(s) → CaO(s) + CO₂(g)', 'CaO(s) + H₂O(l) → Ca(OH)₂(aq)'],
+        pitfalls: ['忽略反應物與生成物狀態符號（state symbols）。', '混淆熱分解（thermal decomposition）與中和作用。'] },
+      { id: 't2', num: 2, group: 'compulsory', title: 'Microscopic World I 微觀世界 I', summary: '原子結構、離子鍵、共價鍵、金屬鍵、分子形狀（VSEPR）與晶體結構。',
+        concepts: ['八隅體規則例外：BF₃、PCl₅、SF₆；極性視乎鍵極性與對稱性。', '簡單分子（I₂、CO₂）具弱分子間引力；巨型共價（SiO₂、鑽石）熔點極高。'],
+        equations: ['BF₃：平面三角形（trigonal planar）', 'NH₃：三角錐體（trigonal pyramidal）；CH₄：四面體（tetrahedral）'],
+        pitfalls: ['誤把 CCl₄ 或 CO₂ 判為極性分子。', '忽略石墨（graphite）層間為范德華力（van der Waals\' forces）。'] },
+      { id: 't3', num: 3, group: 'compulsory', title: 'Metals 金屬', summary: '金屬活性序、萃取方法、腐蝕與防蝕、當量摩爾計算。',
+        concepts: ['高活性金屬（K–Al）用電解萃取；中低活性可用碳還原或加熱分解。', '犧牲保護（sacrificial protection）需選活性高於鐵的金屬（如 Zn、Mg）。'],
+        equations: ['Fe₂O₃(s) + 3CO(g) → 2Fe(l) + 3CO₂(g)', 'Zn(s) → Zn²⁺(aq) + 2e⁻'],
+        pitfalls: ['用錫（Sn）塗層刮花後反而加速鐵生鏽。', '未先平衡化學方程式便直接用摩爾比。'] },
+      { id: 't4', num: 4, group: 'compulsory', title: 'Acids and Bases 酸和鹼', summary: '強弱酸鹼、pH 定義、中和滴定、鹽類製備與指示劑選擇。',
+        concepts: ['強酸與弱酸的分別在於電離程度（degree of ionisation），而非濃度。', '滴定終點需配合突躍範圍選擇合適指示劑。'],
+        equations: ['H⁺(aq) + OH⁻(aq) → H₂O(l)', 'pH = −log₁₀[H⁺(aq)]'],
+        pitfalls: ['將「稀釋」與「弱酸」混為一談。', '忘記稀釋容量瓶（volumetric flask）的稀釋倍數。'] },
+      { id: 't5', num: 5, group: 'compulsory', title: 'Fossil Fuels and Carbon Compounds 化石燃料與碳化合物', summary: '烷烴、烯烴、醇、羧酸、酯化反應、加成聚合與空氣污染控制。',
+        concepts: ['烯烴可使溴水褪色（加成反應）；酯化（esterification）需濃硫酸作催化劑並回流。', '催化轉化器（catalytic converter）將 CO、NOₓ、未燃燒烴轉化為無害氣體。'],
+        equations: ['C₂H₄ + Br₂ → C₂H₄Br₂', 'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O'],
+        pitfalls: ['書寫重複單元（repeat unit）時保留雙鍵或漏寫兩側延伸鍵。', '混淆酯的命名順序（醇基在前、酸基在後）。'] },
+      { id: 't6', num: 6, group: 'compulsory', title: 'Microscopic World II 微觀世界 II', summary: '共振結構、分子形狀延伸、手性碳（chiral centre）與分子間引力。',
+        concepts: ['含四個不同基團的碳原子具光學異構（enantiomers）。', '氫鍵（hydrogen bonding）需 H 連於 N、O、F 並具孤對電子。'],
+        equations: ['O₃ 共振雜化體（resonance hybrid）', 'R−CH(OH)−R\' 鏡像異構物對'],
+        pitfalls: ['忽略分子內氫鍵或誤認所有含 O 分子皆能形成分子間氫鍵。', '未標示手性碳位置。'] },
+      { id: 't7', num: 7, group: 'compulsory', title: 'Redox Reactions, Chemical Cells and Electrolysis 氧化還原、化學電池與電解', summary: '氧化數、原電池、燃料電池、選擇性放電與法拉第電解定量。',
+        concepts: ['陽極（anode）永遠發生氧化；陰極（cathode）永遠發生還原。', '選擇性放電受位置、濃度及電極物料影響。'],
+        equations: ['Q = I × t', 'n(e⁻) = Q / F'],
+        pitfalls: ['混淆原電池與電解池的正負極符號。', '計算電鍍質量時漏乘化學計量係數。'] },
+      { id: 't8', num: 8, group: 'compulsory', title: 'Chemical Reactions and Energy 化學反應與能量', summary: '焓變、量熱法、赫斯定律（Hess\'s Law）與標準生成/燃燒焓。',
+        concepts: ['放熱反應 ΔH < 0；吸熱反應 ΔH > 0。', '溶液量熱法使用 m = 總溶液質量（假設 c = 4.18 J g⁻¹ K⁻¹）。'],
+        equations: ['q = m c ΔT', 'ΔH° = ΣΔH°_f(products) − ΣΔH°_f(reactants)'],
+        pitfalls: ['使用 ΔT（°C 或 K 差值）時未換算成 kJ。', '反向使用生成焓與燃燒焓循環箭咀。'] },
+      { id: 't9', num: 9, group: 'compulsory', title: 'Rate of Reaction 反應速率', summary: '碰撞理論、速率方程、活化能、催化劑與實驗監測方法。',
+        concepts: ['升高溫度主要增加具能量 ≥ Eₐ 的分子比例。', '非均相催化劑提供替代途徑降低活化能。'],
+        equations: ['Rate = −Δ[R]/Δt = +Δ[P]/Δt'],
+        pitfalls: ['以「更多碰撞」作答而未提及有效碰撞（effective collisions）。', '在氣體收集實驗中忽略可溶氣體（如 CO₂）的溶解誤差。'] },
+      { id: 't10', num: 10, group: 'compulsory', title: 'Chemical Equilibrium 化學平衡', summary: '可逆反應、平衡常數 K_c、勒沙特列原理（Le Chatelier\'s Principle）與 ICE 計算。',
+        concepts: ['K_c 只隨溫度改變；催化劑不改變平衡位置。', '加入惰性氣體（定容）不影響平衡組成。'],
+        equations: ['K_c = [C]^c[D]^d / ([A]^a[B]^b)'],
+        pitfalls: ['在 K_c 表達式中納入純固體或純液體溶劑。', '未核對平衡濃度是否已除以體積 V。'] },
+      { id: 't11', num: 11, group: 'compulsory', title: 'Chemistry of Carbon Compounds 碳化合物的化學', summary: '官能基轉化、氧化/還原、親核取代、消除反應、合成路線與光譜分析。',
+        concepts: ['一級醇可氧化成醛再成羧酸；二級醇氧化成酮。', '使用重鉻酸鉀（Cr₂O₇²⁻/H⁺）需留意顏色由橙轉綠。'],
+        equations: ['R−CH₂OH + [O] → R−CHO → R−COOH', 'R−X + OH⁻ → R−OH + X⁻'],
+        pitfalls: ['蒸餾（distillation）與回流（reflux）條件寫錯。', '忽略立體化學（S_N1 / S_N2 或外消旋混合物）。'] },
+      { id: 't12', num: 12, group: 'compulsory', title: 'Patterns in the Chemical World 化學世界的規律', summary: '第三週期元素（Na–Ar）氧化物酸鹼性、熔點趨勢與結構過渡。',
+        concepts: ['Na₂O、MgO 為鹼性；Al₂O₃ 為兩性；P₄O₁₀、SO₂ 為酸性。', 'Si 具巨型共價網狀結構，熔點高於 P₄、S₈、Cl₂。'],
+        equations: ['Al₂O₃ + 2OH⁻ + 3H₂O → 2[Al(OH)₄]⁻', 'P₄O₁₀ + 6H₂O → 4H₃PO₄'],
+        pitfalls: ['誤將 Al₂O₃ 歸類為單純鹼性氧化物。', '忘記解釋 S₈ 分子較大令范德華力強於 P₄。'] },
+      { id: 't13', num: 13, group: 'elective', title: 'Industrial Chemistry 工業化學（選修）', summary: '速率方程、活化能圖、哈柏法（Haber process）、氯鹼工業與綠色化學。',
+        concepts: ['工業條件需平衡熱力學產率與動力學速率。', '膜電池（membrane cell）可防止 Cl₂ 與 OH⁻ 副反應。'],
+        equations: ['k = A e^(−Eₐ/RT)', 'N₂(g) + 3H₂(g) ⇌ 2NH₃(g)  ΔH < 0'],
+        pitfalls: ['只談平衡移動而忽略溫度對速率常數 k 的影響。', '未說明循環未反應氣體的經濟意義。'] },
+      { id: 't14', num: 14, group: 'elective', title: 'Materials Chemistry 物料化學（選修）', summary: '聚合物、液晶、納米材料、合金與可持續物料設計。',
+        concepts: ['加成聚合物與縮合聚合物（聚酯、聚醯胺）的單體結構差異。', '高表面積體積比使納米粒子具獨特催化與光學性質。'],
+        equations: ['n HOOC−R−COOH + n H₂N−R\'−NH₂ → −[OC−R−CONH−R\'−NH]−_n + 2n H₂O'],
+        pitfalls: ['縮合聚合漏寫副產物（如 H₂O 或 HCl）。', '混淆熱塑性與熱固性聚合物的交聯結構。'] },
+      { id: 't15', num: 15, group: 'elective', title: 'Analytical Chemistry 分析化學（選修）', summary: '定性分析、容量分析、儀器分析（色譜法、光譜法、比色法）與誤差評估。',
+        concepts: ['Rf 值介乎 0 與 1 之間，視乎固定相與流動相親和力。', '紅外光譜（IR）辨認官能基；質譜（MS）定分子量與碎片。'],
+        equations: ['R_f = 溶質移動距離 / 溶劑前沿距離', 'A = ε l c'],
+        pitfalls: ['量度 R_f 時以起點線而非底邊作基準。', '比色法未先繪製校準曲線便直接推算濃度。'],
+        examTip: '描述 IR 譜圖時須指明吸收峰形狀（broad / sharp）及波數範圍（cm⁻¹）。' }
+    ];
+
+    // 為所有必修與選修課題補齊高分答題提示
+    TOPICS.forEach(t => {
+      if (!t.examTip) {
+        t.examTip = `作答 Topic ${t.num} 結構題時，先寫出化學式與狀態符號，再連結微觀粒子變化與扣分條件。`;
+      }
+    });
+
+    const FORMULAS = [
+      { area: '摩爾與氣體', formula: 'n = m / M = V / V_m', cond: 'RTP 下 V_m = 24 dm³ mol⁻¹（氣體）', trap: '固體或水溶液不可套用 24 dm³ mol⁻¹。' },
+      { area: '量熱法', formula: 'q = m c ΔT ,  ΔH = −q / n', cond: '溶液近似用 c = 4.18 J g⁻¹ K⁻¹', trap: '忽略總溶液質量或忘記負號對應放熱。' },
+      { area: '法拉第電解', formula: 'Q = I t ,  n(e⁻) = Q / F', cond: 'F = 96500 C mol⁻¹，t 以秒計', trap: '以分鐘代入 t，或漏除電子的化學計量數。' },
+      { area: 'ICE 平衡', formula: 'K_c = [C]^c[D]^d / ([A]^a[B]^b)', cond: '固定溫度；濃度的單位為 mol dm⁻³', trap: '直接以摩爾數代入 K_c 而未除以體積。' },
+      { area: '比色法', formula: 'A = ε l c', cond: '單色光、稀溶液符合 Beer–Lambert 關係', trap: '未扣除空白樣品吸光度或超出線性範圍。' }
+    ];
+
+    const ION_TESTS = [
+      { kind: 'cations', ion: 'Na⁺', flame: '金黃色（golden yellow）', naoh: '無沉澱', nh3: '無沉澱' },
+      { kind: 'cations', ion: 'K⁺', flame: '淡紫色（lilac）', naoh: '無沉澱', nh3: '無沉澱' },
+      { kind: 'cations', ion: 'Ca²⁺', flame: '磚紅色（brick red）', naoh: '白色沉澱；過量不溶', nh3: '無沉澱' },
+      { kind: 'cations', ion: 'Cu²⁺', flame: '藍綠色（bluish green）', naoh: '藍色沉澱；過量不溶', nh3: '藍色沉澱 → 過量溶解成深藍溶液' },
+      { kind: 'cations', ion: 'Zn²⁺', flame: '—', naoh: '白色沉澱 → 過量溶解成無色溶液', nh3: '白色沉澱 → 過量溶解成無色溶液' },
+      { kind: 'cations', ion: 'Al³⁺ / Pb²⁺', flame: '—', naoh: '白色沉澱 → 過量溶解成無色溶液', nh3: '白色沉澱；過量不溶（可用 Cl⁻ 區分 Pb²⁺）' },
+      { kind: 'cations', ion: 'Fe²⁺ / Fe³⁺', flame: '—', naoh: '綠沉澱 / 紅棕沉澱；過量不溶', nh3: '綠沉澱 / 紅棕沉澱；過量不溶' },
+      { kind: 'anions', ion: 'CO₃²⁻', flame: '加稀酸起泡（CO₂）', naoh: '—', nh3: '—' },
+      { kind: 'anions', ion: 'Cl⁻ / Br⁻ / I⁻', flame: '加稀 HNO₃ + AgNO₃', naoh: '白（溶於 NH₃）/ 奶黃（微溶）/ 黃（不溶）', nh3: '—' },
+      { kind: 'anions', ion: 'SO₄²⁻', flame: '加稀 HCl/HNO₃ + BaCl₂', naoh: '白色沉澱（BaSO₄）', nh3: '—' }
+    ];
+
+    const COLOR_REFS = [
+      { name: 'Cu²⁺(aq)', hex: '#2563eb', text: '藍色（Blue）', note: '焰色呈藍綠色；與過量 NH₃(aq) 成 [Cu(NH₃)₄]²⁺ 深藍。' },
+      { name: 'Cr₂O₇²⁻(aq) / Cr³⁺(aq)', hex: '#ea580c', text: '橙色 → 綠色', note: '氧化醇類時常見顏色變化。' },
+      { name: 'MnO₄⁻(aq) / Mn²⁺(aq)', hex: '#7e22ce', text: '紫紅色 → 近無色', note: '酸性氧化還原滴定指示劑。' },
+      { name: 'Cl₂(g) / Br₂(aq) / I₂(aq)', hex: '#ca8a04', text: '黃綠 / 橙棕 / 棕黃', note: 'I₂ 在己烷中呈紫紅色。' },
+      { name: 'NO₂(g)', hex: '#78350f', text: '紅棕色（Brown）', note: '具刺激性，遇水生成硝酸與亞硝酸。' }
+    ];
+
+    const ORGANIC_PATHWAYS = [
+      { title: '烷烴 ↔ 鹵代烷', items: ['烷烴 + X₂（UV）→ 鹵代烷（自由基取代）', '鹵代烷 + OH⁻(aq) → 醇（親核取代）', '鹵代烷 + OH⁻(ethanolic, heat) → 烯烴（消去）'] },
+      { title: '烯烴 ↔ 醇 ↔ 羰基化合物', items: ['烯烴 + H₂O（H₃PO₄/heat）→ 醇', '1° 醇 + Cr₂O₇²⁻/H⁺（蒸餾）→ 醛', '1° 醇 + Cr₂O₇²⁻/H⁺（回流）→ 羧酸', '2° 醇 + Cr₂O₇²⁻/H⁺（回流）→ 酮'] },
+      { title: '羧酸 ↔ 酯 ↔ 醯胺', items: ['羧酸 + 醇（濃 H₂SO₄, reflux）⇌ 酯', '酯 + NaOH(aq)（reflux）→ 羧酸鹽 + 醇（不可逆）', '羧酸 / 醯氯 + 氨或胺 → 醯胺'] }
+    ];
+
+    const DRILLS = [
+      { id: 'q1', topic: 't1', group: 'compulsory', type: 'mc', mark: 1, prompt: '檢驗氯離子（Cl⁻）時，加入 AgNO₃(aq) 前宜先加入哪種試劑酸化？', options: ['A. 稀 HCl', 'B. 稀 HNO₃', 'C. 濃 H₂SO₄', 'D. 稀 NaOH'], answer: 1, scheme: ['加入稀 HNO₃ 可移除 CO₃²⁻／SO₃²⁻ 干擾，且不會引入額外 Cl⁻。'] },
+      { id: 'q2', topic: 't3', group: 'compulsory', type: 'mc', mark: 1, prompt: '鐵罐表面刮花後，下列哪種鍍層會令鐵更快生鏽？', options: ['A. 鋅（Zn）', 'B. 鎂（Mg）', 'C. 錫（Sn）', 'D. 鉻（Cr）'], answer: 2, scheme: ['Sn 活性低於 Fe，刮花後形成原電池時 Fe 作陽極被加速氧化。'] },
+      { id: 'q3', topic: 't4', group: 'compulsory', type: 'mc', mark: 1, prompt: '下列哪項正確比較 0.1 mol dm⁻³ HCl 與 0.1 mol dm⁻³ CH₃COOH？', options: ['A. 兩者 pH 相同', 'B. 兩者中和 25.0 cm³ 0.1 M NaOH 所需體積相同', 'C. CH₃COOH 導電性較強', 'D. HCl 為二元酸'], answer: 1, scheme: ['兩者摩爾濃度相同，總可中和 H⁺ 摩爾數相等；但 HCl 完全電離，pH 較低。'] },
+      { id: 'q4', topic: 't5', group: 'compulsory', type: 'mc', mark: 1, prompt: '可用以下哪項試劑最快區分己烷（hexane）與己-1-烯（hex-1-ene）？', options: ['A. 蒸餾水', 'B. 溴的有機溶液', 'C. 酚酞', 'D. 稀鹽酸'], answer: 1, scheme: ['己-1-烯含 C=C 雙鍵，可使橙棕色溴溶液迅速褪色。'] },
+      { id: 'q5', topic: 't7', group: 'compulsory', type: 'calc', mark: 2, prompt: '【計算】以 2.00 A 電流電解 CuSO₄(aq) 965 秒，求析出 Cu 的摩爾數（F = 96500 C mol⁻¹，答案填數字如 0.01）。', expected: [0.01], tolerance: 0.0005, scheme: ['Q = I t = 2.00 × 965 = 1930 C (M1)', 'n(e⁻) = 1930 / 96500 = 0.02 mol；n(Cu) = 0.02 / 2 = 0.01 mol (A1)'] },
+      { id: 'q6', topic: 't8', group: 'compulsory', type: 'calc', mark: 2, prompt: '【計算】100 g 水吸收 4.18 kJ 熱量（c = 4.18 J g⁻¹ K⁻¹），溫度上升多少 °C？', expected: [10], tolerance: 0.1, scheme: ['q = 4180 J，ΔT = q / (m c) = 4180 / (100 × 4.18) = 10 °C (M1, A1)'] },
+      { id: 'q7', topic: 't9', group: 'compulsory', type: 'mc', mark: 1, prompt: '升高溫度令反應速率顯著加快，最主要原因是：', options: ['A. 活化能降低', 'B. 具能量 ≥ Eₐ 的分子比例大增', 'C. 分子體積增大', 'D. 逆反應停止'], answer: 1, scheme: ['溫度上升使 Maxwell–Boltzmann 分布右移，越過 Eₐ 的分子比例急升。'] },
+      { id: 'q8', topic: 't10', group: 'compulsory', type: 'mc', mark: 1, prompt: '對可逆氣相反應 N₂(g) + 3H₂(g) ⇌ 2NH₃(g)（ΔH < 0），加入催化劑會：', options: ['A. 提高平衡 NH₃ 產率', 'B. 增大 K_c', 'C. 同時加快正逆反應速率', 'D. 使平衡向左移'], answer: 2, scheme: ['催化劑同等降低正逆反應活化能，縮短達平衡時間但不改 K_c。'] },
+      { id: 'q9', topic: 't11', group: 'compulsory', type: 'mc', mark: 1, prompt: '將丙-1-醇加熱回流並加入酸化 K₂Cr₂O₇，主要有機產物為：', options: ['A. 丙醛', 'B. 丙酮', 'C. 丙酸', 'D. 丙烷'], answer: 2, scheme: ['一級醇在過量氧化劑及回流條件下會進一步氧化成羧酸（丙酸）。'] },
+      { id: 'q10', topic: 't12', group: 'compulsory', type: 'mc', mark: 1, prompt: '第三週期氧化物中，哪種兼具酸鹼兩性？', options: ['A. Na₂O', 'B. MgO', 'C. Al₂O₃', 'D. SO₂'], answer: 2, scheme: ['Al₂O₃ 可與酸生成 Al³⁺，亦可與強鹼生成 [Al(OH)₄]⁻。'] },
+      { id: 'q11', topic: 't13', group: 'elective', type: 'mc', mark: 1, prompt: '【工業化學】哈柏法採用約 450°C 與鐵催化劑，主要考慮：', options: ['A. 平衡常數最大化', 'B. 反應速率與經濟成本的折衷', 'C. 消除所有副產物', 'D. 防止鐵熔化'], answer: 1, scheme: ['低溫有利平衡但速率過慢；450°C 配合催化劑可兼顧速率與產率。'] },
+      { id: 'q12', topic: 't14', group: 'elective', type: 'mc', mark: 1, prompt: '【物料化學】下列哪項最能描述縮合聚合（condensation polymerisation）？', options: ['A. 單體必含 C=C 雙鍵', 'B. 過程中釋出小分子如 H₂O', 'C. 產物必為熱塑性塑膠', 'D. 毋須雙官能基單體'], answer: 1, scheme: ['縮合聚合透過官能基縮合連接，同時消去 H₂O 或 HCl 等小分子。'] },
+      { id: 'q13', topic: 't15', group: 'elective', type: 'calc', mark: 2, prompt: '【分析化學】TLC 實驗中溶劑前沿距起點 8.0 cm，樣品斑點中心距起點 5.2 cm，求 R_f 值。', expected: [0.65], tolerance: 0.02, scheme: ['R_f = 5.2 / 8.0 = 0.65 (M1, A1)'] },
+      { id: 'q14', topic: 't2', group: 'compulsory', type: 'mc', mark: 1, prompt: '下列哪種分子具非極性鍵但整體為極性，或具極性鍵但整體為非極性？', options: ['A. CO₂ 為極性分子', 'B. BF₃ 為非極性分子', 'C. NH₃ 為非極性分子', 'D. H₂O 為直線形'], answer: 1, scheme: ['BF₃ 具對稱平面三角形構型，鍵偶極互相抵消，故為非極性分子。'] },
+      { id: 'q15', topic: 't6', group: 'compulsory', type: 'mc', mark: 1, prompt: '下列哪種化合物具手性碳中心（chiral centre）？', options: ['A. CH₃CH₂OH', 'B. CH₃CH(OH)CH₃', 'C. CH₃CH(OH)CH₂CH₃', 'D. (CH₃)₂C=O'], answer: 2, scheme: ['丁-2-醇的 C2 連有 −CH₃、−OH、−H、−CH₂CH₃ 四個不同基團。'] },
+      { id: 'q16', topic: 't4', group: 'compulsory', type: 'mc', mark: 1, prompt: '某未知溶液加少量 NaOH(aq) 得白色沉澱，過量溶解；加 NH₃(aq) 亦得白色沉澱，過量溶解。該離子最可能是：', options: ['A. Al³⁺', 'B. Zn²⁺', 'C. Ca²⁺', 'D. Fe³⁺'], answer: 1, scheme: ['Zn²⁺ 在過量 NaOH(aq) 與過量 NH₃(aq) 中均溶解；Al³⁺ 只溶於過量 NaOH(aq)。'] },
+      { id: 'q17', topic: 't11', group: 'compulsory', type: 'mc', mark: 1, prompt: '將乙酸乙酯（ethyl ethanoate）與過量 NaOH(aq) 加熱回流，主要產物為：', options: ['A. 乙醇與乙酸', 'B. 乙醇與乙酸鈉', 'C. 乙烯與乙酸', 'D. 乙醛與乙醇'], answer: 1, scheme: ['鹼性水解（saponification）不可逆，生成醇與羧酸鹽（CH₃COO⁻Na⁺）。'] },
+      { id: 'q18', topic: 't15', group: 'elective', type: 'mc', mark: 1, prompt: '【分析化學】進行比色法測定前，下列哪項做法最有助減低系統誤差？', options: ['A. 省略空白樣品', 'B. 先以標準溶液建立校準曲線', 'C. 改用白熾燈作光源', 'D. 使用濃度極高的樣品'], answer: 1, scheme: ['先建立校準曲線並扣除空白吸光度，可確保線性範圍與準確度。'] }
+    ];
+
+    const STORAGE_KEY = 'hkdse_chem_mastery_v1';
+    const DRILL_KEY = 'hkdse_chem_drill_v1';
+    const THEME_KEY = 'hkdse_chem_theme_v1';
+
+    function safeReadStorage(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeWriteStorage(key, value) {
+      try { localStorage.setItem(key, value); } catch {}
+    }
+
+    let mastery = {};
+    let drillState = {};
+    try { mastery = JSON.parse(safeReadStorage(STORAGE_KEY) || '{}'); } catch { mastery = {}; }
+    try { drillState = JSON.parse(safeReadStorage(DRILL_KEY) || '{}'); } catch { drillState = {}; }
+
+    let activeTab = 'all';
+    let searchQuery = '';
+    let drillTopicFilter = 'all';
+    let refFilter = 'all';
+    let formulaAreaFilter = 'all';
+
+    let drillState = {};
+    try { mastery = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+    try { drillState = JSON.parse(localStorage.getItem(DRILL_KEY) || '{}'); } catch {}
+
+    let activeTab = 'all';
+    let searchQuery = '';
+    let drillTopicFilter = 'all';
+    let refFilter = 'all';
+
+    const topicsContainer = document.getElementById('topics-container');
+    const emptyState = document.getElementById('empty-state');
+    const topicsPanel = document.getElementById('topics-panel');
+    const formulasPanel = document.getElementById('formulas-panel');
+    const referencePanel = document.getElementById('reference-panel');
+    const techniquesPanel = document.getElementById('techniques-panel');
+    const practicePanel = document.getElementById('practice-panel');
+    const masteryBadge = document.getElementById('mastery-badge');
+    const drillBadge = document.getElementById('drill-badge');
+
+    function isDrillCorrect(q, entry) {
+      if (!entry) return false;
+      if (q.type === 'mc') return entry.choice === q.answer;
+      const val = parseFloat(String(entry.value ?? '').trim());
+      if (Number.isNaN(val)) return false;
+      return q.expected.some(exp => Math.abs(val - exp) <= q.tolerance);
+    }
+
+    function saveMastery() {
+      safeWriteStorage(STORAGE_KEY, JSON.stringify(mastery));
+      const count = TOPICS.filter(t => mastery[t.id]).length;
+      masteryBadge.textContent = `已掌握 ${count} / ${TOPICS.length}`;
+      const bar = document.getElementById('mastery-bar');
+      if (bar) bar.style.width = `${Math.round((count / TOPICS.length) * 100)}%`;
+    }
+
+    function saveDrill() {
+      safeWriteStorage(DRILL_KEY, JSON.stringify(drillState));
+      const totalMarks = DRILLS.reduce((s, q) => s + q.mark, 0);
+      const earned = DRILLS.reduce((s, q) => s + (isDrillCorrect(q, drillState[q.id]) ? q.mark : 0), 0);
+      const attempted = DRILLS.filter(q => drillState[q.id]?.submitted).length;
+      drillBadge.textContent = `練習得分 ${earned} / ${totalMarks}`;
+      const scoreEl = document.getElementById('drill-score-text');
+      const attEl = document.getElementById('drill-attempt-text');
+      if (scoreEl) scoreEl.textContent = `得分 ${earned} / ${totalMarks}`;
+      if (attEl) attEl.textContent = `作答 ${attempted} / ${DRILLS.length}`;
+    }
+
+    function renderFormulas() {
+      const q = searchQuery.trim().toLowerCase();
+      const rows = FORMULAS.filter(r => {
+        if (formulaAreaFilter !== 'all' && r.area !== formulaAreaFilter) return false;
+        if (!q) return true;
+        return `${r.area} ${r.formula} ${r.cond} ${r.trap}`.toLowerCase().includes(q);
+      });
+      document.getElementById('formulas-tbody').innerHTML = rows.length
+        ? rows.map(r => `
+          <tr>
+            <td><strong>${r.area}</strong></td>
+            <td><code>${r.formula}</code></td>
+            <td>${r.cond}</td>
+            <td class="trap">${r.trap}</td>
+          </tr>
+        `).join('')
+        : `<tr><td colspan="4" style="text-align:center;color:var(--ink-muted);">找不到符合的公式或陷阱。</td></tr>`;
+    }
+
+    function applyTheme(theme) {
+      const next = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.textContent = next === 'dark' ? '淺色模式' : '深色模式';
+        btn.setAttribute('aria-pressed', String(next === 'dark'));
+      }
+      safeWriteStorage(THEME_KEY, next);
+    }
+
+    function saveDrill() {
+      try { localStorage.setItem(DRILL_KEY, JSON.stringify(drillState)); } catch {}
+      const totalMarks = DRILLS.reduce((s, q) => s + q.mark, 0);
+      const earned = DRILLS.reduce((s, q) => s + (isDrillCorrect(q, drillState[q.id]) ? q.mark : 0), 0);
+      const attempted = DRILLS.filter(q => drillState[q.id]?.submitted).length;
+      drillBadge.textContent = `練習得分 ${earned} / ${totalMarks}`;
+      const scoreEl = document.getElementById('drill-score-text');
+      const attEl = document.getElementById('drill-attempt-text');
+      if (scoreEl) scoreEl.textContent = `得分 ${earned} / ${totalMarks}`;
+      if (attEl) attEl.textContent = `作答 ${attempted} / ${DRILLS.length}`;
+    }
+
+    function renderReference() {
+      const q = searchQuery.trim().toLowerCase();
+      const ionWrap = document.getElementById('ref-ion-wrap');
+      const colorWrap = document.getElementById('ref-color-wrap');
+      const orgWrap = document.getElementById('ref-organic-wrap');
+
+      const showIon = refFilter === 'all' || refFilter === 'cations' || refFilter === 'anions';
+      const showColor = refFilter === 'all' || refFilter === 'colors';
+      const showOrg = refFilter === 'all' || refFilter === 'organic';
+
+      ionWrap.classList.toggle('hidden', !showIon);
+      colorWrap.classList.toggle('hidden', !showColor);
+      orgWrap.classList.toggle('hidden', !showOrg);
+
+      const ionRows = ION_TESTS.filter(r => {
+        if (refFilter === 'cations' && r.kind !== 'cations') return false;
+        if (refFilter === 'anions' && r.kind !== 'anions') return false;
+        if (!q) return true;
+        return `${r.ion} ${r.flame} ${r.naoh} ${r.nh3}`.toLowerCase().includes(q);
+      });
+      document.getElementById('ref-ion-tbody').innerHTML = ionRows.map(r => `
+        <tr>
+          <td><strong>${r.ion}</strong></td>
+          <td>${r.flame}</td>
+          <td>${r.naoh}</td>
+          <td>${r.nh3}</td>
+        </tr>
+      `).join('');
+
+      const colorRows = COLOR_REFS.filter(r => !q || `${r.name} ${r.text} ${r.note}`.toLowerCase().includes(q));
+      document.getElementById('ref-color-tbody').innerHTML = colorRows.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td><span class="swatch" style="background:${r.hex};"></span>${r.text}</td>
+          <td>${r.note}</td>
+        </tr>
+      `).join('');
+
+      const orgCards = ORGANIC_PATHWAYS.filter(p => !q || `${p.title} ${p.items.join(' ')}`.toLowerCase().includes(q));
+      orgWrap.innerHTML = orgCards.map(p => `
+        <div class="pathway-card">
+          <h4>${p.title}</h4>
+          <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+        </div>
+      `).join('');
+    }
+
+    function renderDrills() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = DRILLS.filter(item => {
+        if (drillTopicFilter === 'compulsory' && item.group !== 'compulsory') return false;
+        if (drillTopicFilter === 'elective' && item.group !== 'elective') return false;
+        if (drillTopicFilter.startsWith('t') && item.topic !== drillTopicFilter) return false;
+        if (!q) return true;
+        return `${item.prompt} ${item.scheme.join(' ')}`.toLowerCase().includes(q);
+      });
+
+      document.getElementById('drill-container').innerHTML = list.map(item => {
+        const entry = drillState[item.id] || {};
+        const submitted = Boolean(entry.submitted);
+        const ok = isDrillCorrect(item, entry);
+        const statusLabel = submitted ? (ok ? `✓ 正確（+${item.mark} 分）` : '✕ 需重溫') : '未作答';
+
+        let bodyHtml = '';
+        if (item.type === 'mc') {
+          bodyHtml = `<div class="mc-list">${item.options.map((opt, idx) => {
+            let cls = 'mc-btn';
+            if (submitted) {
+              if (idx === item.answer) cls += ' correct';
+              else if (idx === entry.choice) cls += ' wrong';
+            }
+            return `<button type="button" class="${cls}" data-qid="${item.id}" data-choice="${idx}">${opt}</button>`;
+          }).join('')}</div>`;
+        } else {
+          bodyHtml = `
+            <div class="calc-row">
+              <input type="text" class="calc-input" data-calc-input="${item.id}" value="${entry.value ?? ''}" placeholder="輸入數值答案..." aria-label="計算題答案" />
+              <button type="button" class="btn no-print" data-calc-check="${item.id}">核對答案</button>
+            </div>`;
+        }
+
+        return `
+          <article class="q-card">
+            <div class="q-top">
+              <div><span class="pill">${item.topic.toUpperCase()}</span> <span class="pill">${item.mark} 分</span></div>
+              <span class="pill">${statusLabel}</span>
+            </div>
+            <p class="q-prompt">${item.prompt}</p>
+            ${bodyHtml}
+            ${submitted ? `<div class="ms-box"><strong>評卷參考（Marking Scheme）：</strong><ol>${item.scheme.map(s => `<li>${s}</li>`).join('')}</ol></div>` : ''}
+          </article>
+        `;
+      }).join('');
+      saveDrill();
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.setAttribute('aria-selected', String(btn.dataset.tab === tab));
+      });
+      topicsPanel.classList.toggle('hidden', !['all', 'compulsory', 'elective'].includes(tab));
+      formulasPanel.classList.toggle('hidden', tab !== 'formulas');
+      referencePanel.classList.toggle('hidden', tab !== 'reference');
+      techniquesPanel.classList.toggle('hidden', tab !== 'techniques');
+      practicePanel.classList.toggle('hidden', tab !== 'practice');
+
+      if (tab === 'formulas') renderFormulas();
+      else if (tab === 'reference') renderReference();
+      else if (tab === 'practice') renderDrills();
+      else if (['all', 'compulsory', 'elective'].includes(tab)) renderTopics();
+    }
+
+    document.getElementById('category-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('.tab-btn');
+      if (btn) setTab(btn.dataset.tab);
+    });
+
+    document.getElementById('ref-filter-pills').addEventListener('click', e => {
+      const chip = e.target.closest('.chip-btn');
+      if (!chip) return;
+      refFilter = chip.dataset.ref;
+      document.querySelectorAll('#ref-filter-pills .chip-btn').forEach(b => b.classList.toggle('active', b === chip));
+      renderReference();
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      if (activeTab === 'formulas') renderFormulas();
+      else if (activeTab === 'reference') renderReference();
+      else if (activeTab === 'practice') renderDrills();
+      else renderTopics();
+    });
+
+    topicsContainer.addEventListener('click', e => {
+      const mBtn = e.target.closest('.mastery-btn');
+      if (mBtn) {
+        const id = mBtn.dataset.id;
+        mastery[id] = !mastery[id];
+        saveMastery();
+        renderTopics();
+        return;
+      }
+      const trigger = e.target.closest('.accordion-trigger');
+      if (trigger) {
+        const acc = trigger.closest('.accordion');
+        const nextOpen = acc.getAttribute('data-open') !== 'true';
+        acc.setAttribute('data-open', String(nextOpen));
+        trigger.setAttribute('aria-expanded', String(nextOpen));
+      }
+    });
+
+    document.getElementById('drill-container').addEventListener('click', e => {
+      const mcBtn = e.target.closest('.mc-btn');
+      if (mcBtn) {
+        const qid = mcBtn.dataset.qid;
+        const choice = Number(mcBtn.dataset.choice);
+        drillState[qid] = { submitted: true, choice };
+        renderDrills();
+        return;
+      }
+      const checkBtn = e.target.closest('[data-calc-check]');
+      if (checkBtn) {
+        const qid = checkBtn.dataset.calcCheck;
+        const input = document.querySelector(`[data-calc-input="${qid}"]`);
+    document.getElementById('formula-filter-pills').addEventListener('click', e => {
+      const chip = e.target.closest('.chip-btn');
+      if (!chip) return;
+      formulaAreaFilter = chip.dataset.farea;
+      document.querySelectorAll('#formula-filter-pills .chip-btn').forEach(b => b.classList.toggle('active', b === chip));
+      renderFormulas();
+    });
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    const resetConfirmBar = document.getElementById('reset-confirm-bar');
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      resetConfirmBar.classList.remove('hidden');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      resetConfirmBar.classList.add('hidden');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      mastery = {};
+      drillState = {};
+      saveMastery();
+      saveDrill();
+      resetConfirmBar.classList.add('hidden');
+      renderTopics();
+      renderDrills();
+    });
+
+    const savedTheme = safeReadStorage(THEME_KEY);
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    saveMastery();
+    renderTopics();
+    renderFormulas();
+    renderReference();
+    renderDrills();
+  </script>
+</body>
+</html>
