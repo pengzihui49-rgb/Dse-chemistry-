@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Chemistry Complete Revision Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            teal: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle scientific dot-grid backdrop */
+    body {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.26) 0.75px, transparent 0.75px);
+      background-size: 22px 22px;
+    }
+    .dark body {
+      background-image: radial-gradient(rgba(71, 85, 105, 0.34) 0.75px, transparent 0.75px);
+    }
+
+    /* Smooth accordion animation */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.22s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hide scrollbar on horizontal tab strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Print / Save as PDF styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+        font-size: 10pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-header {
+        display: block !important;
+      }
+      .accordion-content {
+        grid-template-rows: 1fr !important;
+      }
+      .accordion-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 10px !important;
+      }
+      main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 20px;
+      }
+      table {
+        font-size: 8.5pt !important;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 selection:bg-teal-200 selection:text-teal-950">
+
+  <!-- Print-only Header -->
+  <div class="print-header hidden border-b-2 border-slate-900 pb-3 mb-6">
+    <h1 class="text-2xl font-extrabold tracking-tight">HKDSE Chemistry Complete Revision Portal</h1>
+    <p class="text-xs text-slate-600 mt-1">Compulsory Part (1–12) · Elective Part (13–15) · Formulas &amp; Pitfalls · Colors &amp; Chemical Tests · Self-Check Quiz</p>
+  </div>
+
+  <!-- Sticky Top Navigation & Controls -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+      <!-- Top Row: Brand, Search, Utility Buttons -->
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-indigo-700 text-white flex items-center justify-center font-mono font-bold text-xs shadow-sm shrink-0">
+              HKDSE
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+                HKDSE Chemistry Complete Revision Portal
+              </h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Deployable Single-File Portal · EN + Key 繁體中文 Terms · Offline Ready
+              </p>
+            </div>
+          </div>
+
+          <!-- Theme Toggle (Mobile) -->
+          <button
+            id="theme-toggle-mobile"
+            type="button"
+            class="xl:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+            aria-label="Toggle dark mode"
+          >
+            <span class="theme-icon-text text-sm">🌙</span>
+          </button>
+        </div>
+
+        <!-- Search + Actions -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="relative flex-1 sm:w-72">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search topics, 中文 terms, tests..."
+              class="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 transition"
+              aria-label="Search portal content"
+            />
+            <button
+              id="clear-search"
+              type="button"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs px-1"
+              title="Clear search"
+            >✕</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button
+              id="expand-all-btn"
+              type="button"
+              class="px-2.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition"
+            >
+              Expand All
+            </button>
+            <button
+              id="collapse-all-btn"
+              type="button"
+              class="px-2.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition"
+            >
+              Collapse All
+            </button>
+            <button
+              id="print-btn"
+              type="button"
+              class="px-2.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition flex items-center gap-1"
+            >
+              <span>Print / PDF</span>
+            </button>
+            <button
+              id="open-deploy-btn"
+              type="button"
+              class="px-3 py-2 text-xs font-semibold rounded-xl bg-teal-700 hover:bg-teal-800 text-white transition flex items-center gap-1.5 shadow-sm"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Export &amp; Deploy</span>
+            </button>
+            <button
+              id="theme-toggle-desktop"
+              type="button"
+              class="hidden xl:inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+              aria-label="Toggle dark mode"
+              title="Toggle Dark / Light Mode"
+            >
+              <span class="theme-icon-text text-sm">🌙</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Row: Tabs & Mastery Progress -->
+      <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <nav id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Portal sections">
+          <button data-tab="all" role="tab" aria-selected="true" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-teal-600 transition">
+            All Topics (15)
+          </button>
+          <button data-tab="compulsory" role="tab" aria-selected="false" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+            Compulsory (1–12)
+          </button>
+          <button data-tab="elective" role="tab" aria-selected="false" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+            Elective (13–15)
+          </button>
+          <button data-tab="formulas" role="tab" aria-selected="false" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+            Formulas &amp; Pitfalls
+          </button>
+          <button data-tab="colors" role="tab" aria-selected="false" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+            Colors &amp; Tests
+          </button>
+          <button data-tab="quiz" role="tab" aria-selected="false" class="tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition">
+            Self-Check Quiz
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-3 min-w-[260px]">
+          <div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="mastery-bar" class="h-full bg-gradient-to-r from-teal-600 to-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="mastery-text" class="text-xs font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap font-mono">
+            0 / 15 mastered
+          </span>
+          <button id="reset-progress-btn" type="button" class="text-[11px] text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 underline underline-offset-2 whitespace-nowrap transition">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Panel 1: Topics -->
+    <section id="topics-panel" class="tab-panel space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 id="topics-heading" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            All Topics (15)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Expand any topic for Key Concepts, Equations &amp; Conditions, and Common Exam Pitfalls (with key 繁體中文 HKDSE terms).
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>
+            <span id="stat-mastered">0</span> Mastered
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <span id="stat-inprogress">15</span> In Progress
+          </span>
+        </div>
+      </div>
+
+      <div id="topics-container" class="space-y-4"></div>
+
+      <div id="topics-empty" class="hidden bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-10 text-center">
+        <p class="text-base font-semibold text-slate-800 dark:text-slate-200">No matching topics found</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Try searching for <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Arrhenius</code>, <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">滴定</code>, <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Hess</code>, or <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Tollens</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Panel 2: Formulas & Exam Pitfalls -->
+    <section id="formulas-panel" class="tab-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              Formulas &amp; Exam Pitfalls · 公式與扣分位
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              High-frequency HKDSE calculations, units, and common marking-scheme deductions.
+            </p>
+          </div>
+          <span class="self-start sm:self-auto text-[11px] font-mono font-semibold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg">
+            EXAM TRAP CHECK
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider">
+                <th class="py-3 px-4 sm:px-6 font-semibold whitespace-nowrap">Category</th>
+                <th class="py-3 px-4 sm:px-6 font-semibold">Formula</th>
+                <th class="py-3 px-4 sm:px-6 font-semibold">Variables &amp; Units</th>
+                <th class="py-3 px-4 sm:px-6 font-semibold">Common DSE Deductions</th>
+              </tr>
+            </thead>
+            <tbody id="formulas-tbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Colors & Chemical Tests Reference -->
+    <section id="colors-panel" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            Colors &amp; Chemical Tests Reference · 顏色與鑑別測試
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Quick lookup for aqueous ion colors, excess NaOH/NH₃ precipitates, flame tests, and organic tests.
+          </p>
+        </div>
+        <div id="color-filter-pills" class="flex flex-wrap items-center gap-1.5 no-print">
+          <button data-color-filter="all" class="color-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 text-white transition">All</button>
+          <button data-color-filter="solutions" class="color-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition">Solutions</button>
+          <button data-color-filter="precipitates" class="color-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition">Precipitates</button>
+          <button data-color-filter="flames" class="color-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition">Flame Tests</button>
+          <button data-color-filter="organic" class="color-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition">Organic Tests</button>
+        </div>
+      </div>
+
+      <div data-color-section="solutions" class="color-table-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+          A. Common Aqueous Ion &amp; Transition Metal Colors
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider">
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Species</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Color</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Key Remarks</th>
+              </tr>
+            </thead>
+            <tbody id="solutions-tbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-color-section="precipitates" class="color-table-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+          B. Precipitates with NaOH(aq) &amp; NH₃(aq)
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider">
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Cation</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Little NaOH(aq)</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Excess NaOH(aq)</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Excess NH₃(aq)</th>
+              </tr>
+            </thead>
+            <tbody id="precipitates-tbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-color-section="flames" class="color-table-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+          C. Flame Tests (焰色測試)
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider">
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Metal Ion</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Flame Color</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Practical Note</th>
+              </tr>
+            </thead>
+            <tbody id="flames-tbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-color-section="organic" class="color-table-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+          D. Organic Functional Group Tests
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700 text-xs uppercase tracking-wider">
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Reagent / Test</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Target Group</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Conditions</th>
+                <th class="py-2.5 px-4 sm:px-6 font-semibold">Positive Result</th>
+              </tr>
+            </thead>
+            <tbody id="organic-tbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 4: Self-Check Quiz -->
+    <section id="quiz-panel" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            HKDSE Chemistry Self-Check Quiz · 自測練習
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+            Test exam traps across Compulsory &amp; Elective topics. Answers and explanations appear immediately; score is saved locally.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="bg-teal-50 dark:bg-teal-900/30 border border-teal-200 dark:border-teal-800 rounded-xl px-4 py-2 text-center">
+            <div id="quiz-score" class="text-lg font-extrabold font-mono text-teal-800 dark:text-teal-300">0 / 10</div>
+            <div class="text-[10px] uppercase tracking-wider text-teal-700 dark:text-teal-400">Score</div>
+          </div>
+          <button id="quiz-reset-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+            Retry Quiz
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <!-- Deployment & Export Guide Modal -->
+  <div id="deploy-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="deploy-modal-title">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between sticky top-0 bg-white dark:bg-slate-900 z-10">
+        <div>
+          <h2 id="deploy-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">
+            Export &amp; Deployment Guide
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Download <code class="font-mono">hkdse-chemistry-portal.html</code> or host it free on static platforms.
+          </p>
+        </div>
+        <button id="close-deploy-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm">
+        <!-- One-click Export Actions -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="download-html-btn" type="button" class="px-4 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold flex items-center justify-center gap-2 transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Download Standalone HTML</span>
+          </button>
+          <button id="copy-html-btn" type="button" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-html-label">Copy HTML Source</span>
+          </button>
+        </div>
+
+        <div id="export-feedback" class="hidden text-xs font-medium px-3.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800"></div>
+
+        <!-- Hosting Instructions -->
+        <div class="space-y-3">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-slate-800/40">
+            <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-900 text-white dark:bg-slate-700">1</span>
+              GitHub Pages
+            </h3>
+            <ol class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-decimal list-inside leading-relaxed">
+              <li>Create a new public repository (e.g., <code class="font-mono">hkdse-chemistry-portal</code>).</li>
+              <li>Upload the downloaded file and rename it to <code class="font-mono">index.html</code> (or keep <code class="font-mono">hkdse-chemistry-portal.html</code>).</li>
+              <li>Go to <strong>Settings → Pages</strong>, set Source to <strong>Deploy from a branch</strong> (<code class="font-mono">main</code> / <code class="font-mono">/ (root)</code>), and save.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-slate-800/40">
+            <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-orange-600 text-white">2</span>
+              Cloudflare Pages
+            </h3>
+            <ol class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-decimal list-inside leading-relaxed">
+              <li>Place <code class="font-mono">hkdse-chemistry-portal.html</code> inside a folder (optionally named <code class="font-mono">index.html</code>).</li>
+              <li>Open <strong>Cloudflare Dashboard → Workers &amp; Pages → Create → Pages → Direct Upload</strong>.</li>
+              <li>Drag and drop the folder and click <strong>Deploy site</strong> for instant global CDN hosting.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-slate-800/40">
+            <h3 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-teal-600 text-white">3</span>
+              Netlify Drop
+            </h3>
+            <ol class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-decimal list-inside leading-relaxed">
+              <li>Put the exported file inside a local folder (rename to <code class="font-mono">index.html</code> for root URL).</li>
+              <li>Visit <strong>app.netlify.com/drop</strong> and drag the folder onto the upload zone.</li>
+              <li>Netlify assigns an HTTPS URL immediately with zero build configuration.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="no-print max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    HKDSE Chemistry Complete Revision Portal · Offline-capable single-file export · Progress &amp; quiz state stored in <code class="font-mono">localStorage</code>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATASET (Compulsory 1-12 & Elective 13-15)
+    // =========================================================================
+    const TOPICS = [
+      {
+        id: 't1', num: 1, category: 'compulsory',
+        title: 'Planet Earth', zh: '地球',
+        summary: 'Crust, atmosphere, oceans, separation methods, limestone cycle, and qualitative tests.',
+        concepts: [
+          '<strong>Composition:</strong> Atmosphere (~78% N₂, ~21% O₂, ~0.9% Ar, ~0.04% CO₂); crust (silicates, carbonates, oxides); oceans (~3.5% salts, mostly NaCl).',
+          '<strong>Separation &amp; Distillation:</strong> Filtration, evaporation, crystallisation, fractional distillation (分餾) of liquid air &amp; petroleum.',
+          '<strong>Limestone Cycle (石灰循環):</strong> CaCO₃ → CaO → Ca(OH)₂ → CaCO₃.',
+        ],
+        equations: [
+          'CaCO₃(s) →(heat) CaO(s) + CO₂(g)',
+          'CaO(s) + H₂O(l) → Ca(OH)₂(s/aq)',
+          'Ag⁺(aq) + Cl⁻(aq) → AgCl(s) [white ppt, dil. HNO₃]',
+        ],
+        pitfalls: [
+          'Acidify with dilute HNO₃ (NOT HCl) before adding AgNO₃(aq) to remove CO₃²⁻/SO₃²⁻.',
+          'Specify anhydrous CuSO₄ or dry CoCl₂ paper when testing for water.',
+        ],
+      },
+      {
+        id: 't2', num: 2, category: 'compulsory',
+        title: 'Microscopic World I', zh: '微觀世界 I',
+        summary: 'Atomic structure, isotopes (同位素), bonding, crystal structures, and properties.',
+        concepts: [
+          '<strong>Isotopes:</strong> Same atomic number Z (same chemical properties), different mass number A.',
+          '<strong>Bonding:</strong> Ionic (離子鍵), covalent (共價鍵), dative covalent (配位共價鍵), metallic (金屬鍵).',
+          '<strong>Structures:</strong> Giant ionic, simple molecular, giant covalent (diamond, graphite, SiO₂), giant metallic.',
+        ],
+        equations: [
+          'RAM = Σ(isotopic mass × % abundance) / 100',
+          'NH₃ + H⁺ → NH₄⁺ (dative covalent bond)',
+        ],
+        pitfalls: [
+          'Ionic compounds conduct via mobile ions (molten/aq), NOT delocalized electrons.',
+          'Melting diamond/SiO₂ breaks strong covalent bonds; melting simple molecules overcomes weak van der Waals\' forces.',
+        ],
+      },
+      {
+        id: 't3', num: 3, category: 'compulsory',
+        title: 'Metals', zh: '金屬',
+        summary: 'Reactivity series, extraction, mole calculations, rusting (鐵鏽蝕), and corrosion protection.',
+        concepts: [
+          '<strong>ECS Order:</strong> K &gt; Na &gt; Ca &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Pb &gt; Cu &gt; Hg &gt; Ag &gt; Au.',
+          '<strong>Extraction:</strong> Molten electrolysis (K–Al), carbon/CO reduction (Zn–Pb), heating/physical (Cu–Au).',
+          '<strong>Rust Prevention:</strong> Sacrificial protection (犧牲性保護, e.g., Zn), cathodic protection, anodizing (陽極氧化).',
+        ],
+        equations: [
+          '4Fe(s) + 3O₂(g) + 2xH₂O(l) → 2Fe₂O₃·xH₂O(s)',
+          'Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)',
+        ],
+        pitfalls: [
+          'Scratched tin-plated iron rusts FASTER than bare iron; zinc-galvanized iron remains protected.',
+          'Identify the limiting reactant before computing theoretical yield.',
+        ],
+      },
+      {
+        id: 't4', num: 4, category: 'compulsory',
+        title: 'Acids and Bases', zh: '酸和鹽基',
+        summary: 'Strength vs. concentration, basicity (鹽基度), pH, indicators, titrations (滴定), and salt prep.',
+        concepts: [
+          '<strong>Strength vs. Molarity:</strong> Complete vs. partial ionization (HCl vs. CH₃COOH); mol dm⁻³ sets concentration.',
+          '<strong>Indicators:</strong> Methyl orange (red/yellow), phenolphthalein (colourless/pink).',
+          '<strong>Apparatus Rinsing:</strong> Rinse pipette/burette with their own solution; rinse conical flask with distilled water ONLY.',
+        ],
+        equations: [
+          'H⁺(aq) + OH⁻(aq) → H₂O(l)  (ΔH°neut ≈ −57.3 kJ mol⁻¹)',
+          'CH₃COOH(aq) ⇌ CH₃COO⁻(aq) + H⁺(aq)',
+        ],
+        pitfalls: [
+          'Exclude the rough titre when averaging concordant titration readings (±0.10 cm³).',
+          'CH₃COOH is monobasic (basicity = 1) despite having 4 H atoms.',
+        ],
+      },
+      {
+        id: 't5', num: 5, category: 'compulsory',
+        title: 'Fossil Fuels and Carbon Compounds', zh: '化石燃料與碳化合物',
+        summary: 'Petroleum refining, cracking (裂解), homologous series, alkanes, alkenes, and addition polymers.',
+        concepts: [
+          '<strong>Alkanes:</strong> Free-radical substitution (自由基取代) under UV light.',
+          '<strong>Alkenes:</strong> Electrophilic addition; decolourize Br₂ (orange-brown → colourless).',
+          '<strong>Polymers:</strong> Addition polymerisation (加聚) of C=C monomers; landfill &amp; toxic gas issues.',
+        ],
+        equations: [
+          'CH₄ + Cl₂ →(UV) CH₃Cl + HCl',
+          'n CH₂=CH₂ → −[CH₂−CH₂]ₙ−',
+        ],
+        pitfalls: [
+          'Draw polymer repeating units with trailing bonds crossing the brackets.',
+          'Mark major Markovnikov addition products accurately.',
+        ],
+      },
+      {
+        id: 't6', num: 6, category: 'compulsory',
+        title: 'Microscopic World II', zh: '微觀世界 II',
+        summary: 'Non-octet structures, VSEPR shapes, polarity, intermolecular forces (分子間作用力), and water anomalies.',
+        concepts: [
+          '<strong>Non-octet:</strong> BF₃ (electron-deficient), PCl₅ / SF₆ (expanded octet).',
+          '<strong>IMFs:</strong> London dispersion &lt; permanent dipole-dipole &lt; hydrogen bonding (H–F, H–O, H–N).',
+          '<strong>Water Anomalies:</strong> High b.p. and ice lower density than liquid water (open H-bonded lattice).',
+        ],
+        equations: [
+          'VSEPR repulsion: lp–lp &gt; lp–bp &gt; bp–bp',
+        ],
+        pitfalls: [
+          'CO₂ is non-polar by symmetry; CH₂Cl₂ is polar.',
+          'HCl does NOT exhibit hydrogen bonding.',
+        ],
+      },
+      {
+        id: 't7', num: 7, category: 'compulsory',
+        title: 'Redox Reactions, Chemical Cells and Electrolysis', zh: '氧化還原反應、化學電池和電解',
+        summary: 'Oxidation numbers, fuel cells, preferential discharge, electroplating, and chlor-alkali industry.',
+        concepts: [
+          '<strong>Definitions:</strong> Anode = oxidation; Cathode = reduction in ALL cells.',
+          '<strong>Discharge Factors:</strong> ECS position, electrolyte concentration, electrode nature.',
+        ],
+        equations: [
+          'MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O',
+          'Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O',
+        ],
+        pitfalls: [
+          'Anode is (−) in a chemical cell (原電池) but (+) in an electrolytic cell (電解池).',
+        ],
+      },
+      {
+        id: 't8', num: 8, category: 'compulsory',
+        title: 'Chemical Reactions and Energy', zh: '化學反應和能量',
+        summary: 'Enthalpy changes, calorimetry (量熱學), Hess\'s Law (赫斯定律), and bond enthalpies.',
+        concepts: [
+          '<strong>Standard Conditions:</strong> 298 K, 1 atm, 1.0 mol dm⁻³.',
+          '<strong>Heat Loss Control:</strong> Polystyrene cup, lid, cooling-curve extrapolation.',
+        ],
+        equations: [
+          'q = mcΔT  |  ΔH = −q / n',
+          'ΔH°rxn = ΣΔH°f(P) − ΣΔH°f(R) = ΣΔH°c(R) − ΣΔH°c(P)',
+        ],
+        pitfalls: [
+          'Always include +/− sign and kJ mol⁻¹; use total solution mass in q = mcΔT.',
+        ],
+      },
+      {
+        id: 't9', num: 9, category: 'compulsory',
+        title: 'Rate of Reaction', zh: '反應速率',
+        summary: 'Monitoring methods, collision theory (碰撞理論), Maxwell-Boltzmann curves, and catalysts.',
+        concepts: [
+          '<strong>Effective Collisions:</strong> Energy ≥ Eₐ AND proper orientation.',
+          '<strong>Temperature Effect:</strong> Higher collision frequency + much larger fraction with E ≥ Eₐ.',
+        ],
+        equations: [
+          'Rate = −Δ[reactant]/Δt = +Δ[product]/Δt',
+        ],
+        pitfalls: [
+          'Catalysts lower Eₐ without altering ΔH, equilibrium yield, or Kc.',
+        ],
+      },
+      {
+        id: 't10', num: 10, category: 'compulsory',
+        title: 'Chemical Equilibrium', zh: '化學平衡',
+        summary: 'Dynamic equilibrium, Le Chatelier\'s Principle (勒沙特列原理), Kc expressions, and ICE tables.',
+        concepts: [
+          '<strong>Dynamic Equilibrium:</strong> Forward rate = backward rate; constant macroscopic properties.',
+          '<strong>Kc Dependence:</strong> Temperature ONLY; omit pure solids and pure liquids.',
+        ],
+        equations: [
+          'Kc = [C]ᶜ[D]ᵈ / ([A]ᵃ[B]ᵇ)',
+        ],
+        pitfalls: [
+          'Convert equilibrium moles to molar concentrations (n/V) before substituting into Kc.',
+        ],
+      },
+      {
+        id: 't11', num: 11, category: 'compulsory',
+        title: 'Chemistry of Carbon Compounds', zh: '碳化合物的化學',
+        summary: 'Cis-trans &amp; optical isomerism, redox of alcohols/carbonyls, esterification, hydrolysis, and condensation polymers.',
+        concepts: [
+          '<strong>Stereoisomerism:</strong> Geometrical (cis/trans) and optical (chiral carbon C*, enantiomers).',
+          '<strong>Condensation Polymers:</strong> Nylon (amide −CONH−) and polyester (ester −COO−).',
+        ],
+        equations: [
+          'RCOOH + R\'OH ⇌(conc. H₂SO₄, reflux) RCOOR\' + H₂O',
+          'RCOOR\' + NaOH →(heat) RCOO⁻Na⁺ + R\'OH',
+        ],
+        pitfalls: [
+          'Distil off aldehydes from 1° alcohols; use LiAlH₄ (not NaBH₄) to reduce acids/esters.',
+        ],
+      },
+      {
+        id: 't12', num: 12, category: 'compulsory',
+        title: 'Patterns in the Chemical World', zh: '化學世界中的規律',
+        summary: 'Period 3 trends, oxide acid-base character (氧化物酸鹼性), and transition metal properties.',
+        concepts: [
+          '<strong>Period 3 Oxides:</strong> Basic (Na₂O, MgO) → Amphoteric (Al₂O₃) → Acidic (SiO₂, P₄O₁₀, SO₂, Cl₂O₇).',
+          '<strong>Transition Metals:</strong> Variable O.N., coloured aq ions, catalytic activity.',
+        ],
+        equations: [
+          'Al₂O₃ + 6H⁺ → 2Al³⁺ + 3H₂O  |  Al₂O₃ + 2OH⁻ + 3H₂O → 2[Al(OH)₄]⁻',
+        ],
+        pitfalls: [
+          'Sc³⁺ and Zn²⁺ form colourless solutions (empty / full 3d subshells).',
+        ],
+      },
+      {
+        id: 't13', num: 13, category: 'elective',
+        title: 'Industrial Chemistry', zh: '工業化學',
+        summary: 'Rate equations, Arrhenius equation (阿倫尼烏斯方程), Haber process, methanol, and Green Chemistry.',
+        concepts: [
+          '<strong>Arrhenius Plot:</strong> ln k vs. 1/T has slope = −Eₐ/R.',
+          '<strong>Industrial Balance:</strong> Haber (450°C, 200 atm, Fe), membrane chlor-alkali cell, atom economy (原子經濟).',
+        ],
+        equations: [
+          'ln k = ln A − Eₐ / (RT)   (R = 8.31 J K⁻¹ mol⁻¹)',
+          '% Atom Economy = (M_desired / ΣM_reactants) × 100%',
+        ],
+        pitfalls: [
+          'Convert T to Kelvin (K = °C + 273) and match J vs. kJ units for Eₐ.',
+        ],
+      },
+      {
+        id: 't14', num: 14, category: 'elective',
+        title: 'Materials Chemistry', zh: '物料化學',
+        summary: 'Thermoplastics vs. thermosets, moulding, SC/BCC/FCC lattices, alloys, liquid crystals, and nanomaterials.',
+        concepts: [
+          '<strong>Crystal Lattices:</strong> SC (1 atom/cell), BCC (2 atoms/cell), FCC (4 atoms/cell).',
+          '<strong>Advanced Materials:</strong> Kevlar (H-bonding + rigid rings), shape-memory alloys, LCDs.',
+        ],
+        equations: [
+          'ρ = (n × M) / (N_A × a³)',
+        ],
+        pitfalls: [
+          'Ensure unit cell edge a is in cm when computing density in g cm⁻³.',
+        ],
+      },
+      {
+        id: 't15', num: 15, category: 'elective',
+        title: 'Analytical Chemistry', zh: '分析化學',
+        summary: 'Qualitative tests, redox/iodine titrations, Beer-Lambert law, TLC/GC/HPLC, IR, and MS.',
+        concepts: [
+          '<strong>Titration End-points:</strong> KMnO₄ (self-indicating); I₂/S₂O₃²⁻ (starch added near pale yellow).',
+          '<strong>Spectroscopy:</strong> IR identifies functional groups; MS gives molecular mass &amp; fragments.',
+        ],
+        equations: [
+          'A = ε c l   |   R_f = d_spot / d_solvent',
+        ],
+        pitfalls: [
+          'Do NOT add starch at the start of an iodine–thiosulphate titration.',
+        ],
+      },
+    ];
+
+    // =========================================================================
+    // 2. FORMULAS, COLOR TABLES & SELF-CHECK QUIZ DATA
+    // =========================================================================
+    const FORMULAS = [
+      { cat: 'Moles & RTP Gas', eq: 'n = m/M = V/24.0', vars: 'V in dm³ at RTP', trap: 'Forgetting cm³ → dm³ (÷1000).' },
+      { cat: 'Dilution', eq: 'c₁V₁ = c₂V₂', vars: 'Matching volume units', trap: 'Mixing up initial and final total volumes.' },
+      { cat: 'Calorimetry', eq: 'q = mcΔT, ΔH = −q/n', vars: 'c = 4.18 J g⁻¹ K⁻¹', trap: 'Omitting sign or using only one reactant\'s mass.' },
+      { cat: 'Faraday Electrolysis', eq: 'Q = It, n(e⁻) = Q/F', vars: 'F ≈ 96500 C mol⁻¹', trap: 'Using minutes instead of seconds; ignoring charge.' },
+      { cat: 'Equilibrium Kc', eq: 'Kc = [C]ᶜ[D]ᵈ / ([A]ᵃ[B]ᵇ)', vars: 'mol dm⁻³ (no solids)', trap: 'Using moles instead of concentration (n/V).' },
+      { cat: 'Arrhenius', eq: 'ln k = ln A − Eₐ/(RT)', vars: 'R = 8.31 J K⁻¹ mol⁻¹, T in K', trap: 'Using °C instead of K; kJ/J mismatch.' },
+      { cat: 'Atom Economy', eq: '%AE = (M_desired / ΣM_reactants) × 100', vars: 'Balanced coefficients', trap: 'Omitting stoichiometric multipliers.' },
+      { cat: 'Chromatography', eq: 'R_f = d_spot / d_solvent', vars: 'From baseline origin', trap: 'Reporting R_f &gt; 1 or wrong baseline.' },
+    ];
+
+    const SOLUTIONS = [
+      { ion: 'Cu²⁺(aq)', color: 'Blue', dot: 'bg-sky-500', note: 'Deep blue [Cu(NH₃)₄]²⁺ in excess NH₃(aq)' },
+      { ion: 'Fe²⁺(aq)', color: 'Pale green', dot: 'bg-emerald-300', note: 'Oxidizes to yellow/brown Fe³⁺ in air' },
+      { ion: 'Fe³⁺(aq)', color: 'Yellow / brown', dot: 'bg-amber-500', note: 'Blood-red with SCN⁻(aq)' },
+      { ion: 'MnO₄⁻(aq)', color: 'Purple', dot: 'bg-purple-600', note: 'Decolourizes to Mn²⁺ in acidic medium' },
+      { ion: 'Cr₂O₇²⁻(aq)', color: 'Orange', dot: 'bg-orange-500', note: 'Reduces to green Cr³⁺(aq)' },
+    ];
+
+    const PRECIPITATES = [
+      { cation: 'Cu²⁺(aq)', little: 'Pale blue ppt', naoh: 'Insoluble', nh3: 'Dissolves → deep blue' },
+      { cation: 'Fe²⁺(aq)', little: 'Dirty green ppt', naoh: 'Insoluble', nh3: 'Insoluble' },
+      { cation: 'Fe³⁺(aq)', little: 'Reddish-brown ppt', naoh: 'Insoluble', nh3: 'Insoluble' },
+      { cation: 'Zn²⁺(aq)', little: 'White ppt', naoh: 'Dissolves → colourless', nh3: 'Dissolves → colourless' },
+      { cation: 'Al³⁺(aq)', little: 'White ppt', naoh: 'Dissolves → colourless', nh3: 'Insoluble' },
+      { cation: 'Pb²⁺(aq)', little: 'White ppt', naoh: 'Dissolves → colourless', nh3: 'Insoluble' },
+    ];
+
+    const FLAMES = [
+      { ion: 'K⁺', color: 'Lilac', swatch: 'bg-purple-400', note: 'View through cobalt glass if Na⁺ is present' },
+      { ion: 'Na⁺', color: 'Golden yellow', swatch: 'bg-yellow-400', note: 'Intense; masks weaker flames' },
+      { ion: 'Ca²⁺', color: 'Brick-red', swatch: 'bg-orange-600', note: 'Characteristic orange-red' },
+      { ion: 'Cu²⁺', color: 'Bluish-green', swatch: 'bg-teal-500', note: 'Distinctive blue-green' },
+    ];
+
+    const ORGANIC_TESTS = [
+      { test: '2,4-DNP', group: 'Aldehydes & Ketones', cond: 'Room temp', obs: 'Yellow/orange ppt' },
+      { test: 'Tollens\' reagent', group: 'Aldehydes', cond: 'Warm water bath', obs: 'Silver mirror' },
+      { test: 'Iodoform (I₂/OH⁻)', group: 'CH₃CO− / CH₃CH(OH)−', cond: 'Warm gently', obs: 'Pale yellow CHI₃ ppt' },
+      { test: 'NaHCO₃(aq)', group: 'Carboxylic acids', cond: 'Room temp', obs: 'CO₂ effervescence' },
+      { test: 'Neutral FeCl₃(aq)', group: 'Phenols', cond: 'Room temp', obs: 'Violet/purple colour' },
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { id: 'q1', q: 'Which reagent should acidify AgNO₃(aq) when testing for Cl⁻(aq)?', opts: ['Dilute HCl', 'Dilute HNO₃', 'Dilute H₂SO₄', 'Concentrated NH₃'], ans: 1, exp: 'Dilute HNO₃ removes interfering CO₃²⁻/SO₃²⁻ without introducing Cl⁻.' },
+      { id: 'q2', q: 'Which statement about galvanic (chemical) cells is ALWAYS true?', opts: ['Anode is positive', 'Cathode is oxidation', 'Anode is oxidation', 'Electrons flow cathode → anode'], ans: 2, exp: 'Oxidation always occurs at the anode; reduction always occurs at the cathode.' },
+      { id: 'q3', q: 'What is the basicity of ethanoic acid (CH₃COOH)?', opts: ['1', '2', '3', '4'], ans: 0, exp: 'Only the −COOH proton is ionizable in aqueous solution.' },
+      { id: 'q4', q: 'Which oxide is amphoteric (兩性)?', opts: ['Na₂O', 'MgO', 'Al₂O₃', 'SO₂'], ans: 2, exp: 'Al₂O₃ reacts with both strong acids and strong alkalis.' },
+      { id: 'q5', q: 'Which cation dissolves in excess NaOH(aq) but is INSOLUBLE in excess NH₃(aq)?', opts: ['Cu²⁺', 'Zn²⁺', 'Al³⁺', 'Fe³⁺'], ans: 2, exp: 'Al(OH)₃ dissolves in excess NaOH to form [Al(OH)₄]⁻, but does not complex with NH₃.' },
+      { id: 'q6', q: 'What does the slope of a ln k vs. 1/T Arrhenius plot equal?', opts: ['Eₐ / R', '−Eₐ / R', 'ln A', '−R / Eₐ'], ans: 1, exp: 'From ln k = ln A − Eₐ/(RT), the gradient is −Eₐ/R.' },
+      { id: 'q7', q: 'In iodine–thiosulphate titration, when should starch indicator be added?', opts: ['At the start', 'When pale straw yellow', 'After end-point', 'Mixed with S₂O₃²⁻'], ans: 1, exp: 'Adding starch near the end-point prevents tight I₂ entrapment.' },
+      { id: 'q8', q: 'How many atoms belong to one face-centred cubic (FCC) unit cell?', opts: ['1', '2', '4', '6'], ans: 2, exp: '8 corners × 1/8 + 6 faces × 1/2 = 4 atoms.' },
+      { id: 'q9', q: 'Which reagent reduces a carboxylic acid to a primary alcohol?', opts: ['NaBH₄', 'LiAlH₄ (then H₃O⁺)', 'Br₂(aq)', 'Acidified KMnO₄'], ans: 1, exp: 'NaBH₄ is too weak to reduce carboxylic acids; LiAlH₄ succeeds.' },
+      { id: 'q10', q: 'Which factor changes the numerical value of Kc?', opts: ['Adding a catalyst', 'Changing pressure', 'Changing temperature', 'Changing initial moles'], ans: 2, exp: 'Kc depends strictly on temperature.' },
+    ];
+
+    // =========================================================================
+    // 3. STATE, STORAGE & THEME
+    // =========================================================================
+    const MASTERY_KEY = 'hkdse_chem_portal_mastery_v1';
+    const QUIZ_KEY = 'hkdse_chem_portal_quiz_v1';
+    const THEME_KEY = 'hkdse_chem_portal_theme_v1';
+
+    let mastery = {};
+    let quizAnswers = {};
+    let activeTab = 'all';
+    let searchQuery = '';
+    let allExpanded = false;
+
+    try {
+      mastery = JSON.parse(localStorage.getItem(MASTERY_KEY) || '{}');
+      quizAnswers = JSON.parse(localStorage.getItem(QUIZ_KEY) || '{}');
+    } catch {}
+
+    function persistState() {
+      try {
+        localStorage.setItem(MASTERY_KEY, JSON.stringify(mastery));
+        localStorage.setItem(QUIZ_KEY, JSON.stringify(quizAnswers));
+      } catch {}
+    }
+
+    function applyTheme(mode) {
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      document.querySelectorAll('.theme-icon-text').forEach((el) => {
+        el.textContent = mode === 'dark' ? '☀️' : '🌙';
+      });
+      try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    }
+
+    applyTheme((() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })() || 'light');
+
+    // =========================================================================
+    // 4. RENDERING
+    // =========================================================================
+    function updateMasteryUI() {
+      const total = TOPICS.length;
+      const done = TOPICS.filter((t) => mastery[t.id] === 'mastered').length;
+      document.getElementById('mastery-bar').style.width = `${Math.round((done / total) * 100)}%`;
+      document.getElementById('mastery-text').textContent = `${done} / ${total} mastered`;
+      document.getElementById('stat-mastered').textContent = done;
+      document.getElementById('stat-inprogress').textContent = total - done;
+    }
+
+    function renderTopics() {
+      const container = document.getElementById('topics-container');
+      const emptyEl = document.getElementById('topics-empty');
+      const heading = document.getElementById('topics-heading');
+      const q = searchQuery.trim().toLowerCase();
+
+      const list = TOPICS.filter((t) => {
+        if (activeTab !== 'all' && t.category !== activeTab) return false;
+        if (!q) return true;
+        return [t.num, t.title, t.zh, t.summary, ...t.concepts, ...t.equations, ...t.pitfalls].join(' ').toLowerCase().includes(q);
+      });
+
+      heading.textContent = `${activeTab === 'compulsory' ? 'Compulsory Part' : activeTab === 'elective' ? 'Elective Part' : 'All Topics'} (${list.length})`;
+
+      if (!list.length) {
+        container.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      container.innerHTML = list.map((t) => {
+        const isDone = mastery[t.id] === 'mastered';
+        const badge = t.category === 'elective'
+          ? 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-900/40 dark:text-indigo-300 dark:border-indigo-800'
+          : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+        const btnCls = isDone
+          ? 'bg-teal-600 text-white border-teal-600 hover:bg-teal-700'
+          : 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800';
+
+        return `
+          <article class="accordion-item bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm transition" data-open="${allExpanded ? 'true' : 'false'}">
+            <div class="p-4 sm:p-5 flex items-start justify-between gap-3">
+              <button type="button" class="accordion-trigger flex-1 text-left group focus:outline-none" aria-expanded="${allExpanded ? 'true' : 'false'}">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-md border ${badge}">${t.category.toUpperCase()} · ${t.num}</span>
+                  <span class="text-xs font-medium text-teal-700 dark:text-teal-400">${t.zh}</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition flex items-center gap-2">
+                  <span>${t.num}. ${t.title}</span>
+                  <svg class="accordion-chevron w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">${t.summary}</p>
+              </button>
+              <button type="button" data-mastery-id="${t.id}" class="no-print shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${btnCls}">
+                ${isDone ? '✓ Mastered' : 'In Progress'}
+              </button>
+            </div>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 lg:grid-cols-3 gap-4">
+                  <div class="lg:col-span-2 bg-slate-50/80 dark:bg-slate-800/40 rounded-xl p-4 border border-slate-200/70 dark:border-slate-700/60">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-teal-800 dark:text-teal-400 mb-2">Key Concepts</h4>
+                    <ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300">${t.concepts.map((c) => `<li>• ${c}</li>`).join('')}</ul>
+                  </div>
+                  <div class="space-y-3">
+                    <div class="bg-indigo-50/60 dark:bg-indigo-950/40 rounded-xl p-4 border border-indigo-200/70 dark:border-indigo-900/70">
+                      <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-2">Equations &amp; Conditions</h4>
+                      <ul class="space-y-1 font-mono text-xs text-slate-800 dark:text-indigo-100">${t.equations.map((e) => `<li class="border-l-2 border-indigo-400 pl-2">${e}</li>`).join('')}</ul>
+                    </div>
+                    <div class="bg-amber-50/80 dark:bg-amber-950/30 rounded-xl p-4 border border-amber-200/80 dark:border-amber-900/60">
+                      <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-2">Exam Pitfalls</h4>
+                      <ul class="space-y-1 text-xs text-amber-950 dark:text-amber-100">${t.pitfalls.map((p) => `<li>! ${p}</li>`).join('')}</ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderTables() {
+      const q = searchQuery.trim().toLowerCase();
+      document.getElementById('formulas-tbody').innerHTML = FORMULAS
+        .filter((f) => !q || `${f.cat} ${f.eq} ${f.vars} ${f.trap}`.toLowerCase().includes(q))
+        .map((f) => `<tr><td class="py-3 px-4 sm:px-6 font-semibold">${f.cat}</td><td class="py-3 px-4 sm:px-6 font-mono text-xs text-teal-800 dark:text-teal-300">${f.eq}</td><td class="py-3 px-4 sm:px-6 text-xs text-slate-600 dark:text-slate-400">${f.vars}</td><td class="py-3 px-4 sm:px-6 text-xs text-rose-700 dark:text-rose-300">${f.trap}</td></tr>`).join('');
+
+      document.getElementById('solutions-tbody').innerHTML = SOLUTIONS
+        .filter((s) => !q || `${s.ion} ${s.color} ${s.note}`.toLowerCase().includes(q))
+        .map((s) => `<tr><td class="py-2.5 px-4 sm:px-6 font-mono font-semibold">${s.ion}</td><td class="py-2.5 px-4 sm:px-6"><span class="inline-flex items-center gap-2 text-xs"><span class="w-3 h-3 rounded-full ${s.dot}"></span>${s.color}</span></td><td class="py-2.5 px-4 sm:px-6 text-xs text-slate-600 dark:text-slate-400">${s.note}</td></tr>`).join('');
+
+      document.getElementById('precipitates-tbody').innerHTML = PRECIPITATES
+        .filter((p) => !q || `${p.cation} ${p.little} ${p.naoh} ${p.nh3}`.toLowerCase().includes(q))
+        .map((p) => `<tr><td class="py-2.5 px-4 sm:px-6 font-mono font-semibold">${p.cation}</td><td class="py-2.5 px-4 sm:px-6 text-xs">${p.little}</td><td class="py-2.5 px-4 sm:px-6 text-xs">${p.naoh}</td><td class="py-2.5 px-4 sm:px-6 text-xs">${p.nh3}</td></tr>`).join('');
+
+      document.getElementById('flames-tbody').innerHTML = FLAMES
+        .filter((fl) => !q || `${fl.ion} ${fl.color} ${fl.note}`.toLowerCase().includes(q))
+        .map((fl) => `<tr><td class="py-2.5 px-4 sm:px-6 font-mono font-semibold">${fl.ion}</td><td class="py-2.5 px-4 sm:px-6"><span class="inline-flex items-center gap-2 text-xs"><span class="w-3 h-3 rounded-full ${fl.swatch}"></span>${fl.color}</span></td><td class="py-2.5 px-4 sm:px-6 text-xs text-slate-600 dark:text-slate-400">${fl.note}</td></tr>`).join('');
+
+      document.getElementById('organic-tbody').innerHTML = ORGANIC_TESTS
+        .filter((o) => !q || `${o.test} ${o.group} ${o.cond} ${o.obs}`.toLowerCase().includes(q))
+        .map((o) => `<tr><td class="py-2.5 px-4 sm:px-6 font-semibold">${o.test}</td><td class="py-2.5 px-4 sm:px-6 text-xs">${o.group}</td><td class="py-2.5 px-4 sm:px-6 font-mono text-xs text-slate-600 dark:text-slate-400">${o.cond}</td><td class="py-2.5 px-4 sm:px-6 text-xs font-medium text-teal-800 dark:text-teal-300">${o.obs}</td></tr>`).join('');
+    }
+
+    function renderQuiz() {
+      let score = 0;
+      document.getElementById('quiz-container').innerHTML = QUIZ_QUESTIONS.map((item, idx) => {
+        const chosen = quizAnswers[item.id];
+        const answered = typeof chosen === 'number';
+        if (answered && chosen === item.ans) score += 1;
+
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-3">
+            <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${idx + 1}. ${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.opts.map((opt, oIdx) => {
+                let cls = 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800';
+                if (answered) {
+                  if (oIdx === item.ans) cls = 'border-teal-600 bg-teal-50 dark:bg-teal-900/30 text-teal-900 dark:text-teal-200 font-semibold';
+                  else if (oIdx === chosen) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-900/30 text-rose-900 dark:text-rose-200';
+                }
+                return `<button type="button" data-qid="${item.id}" data-oidx="${oIdx}" class="quiz-opt text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${answered ? `<p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 rounded-xl px-3.5 py-2 border border-slate-200/70 dark:border-slate-700"><strong>Explanation:</strong> ${item.exp}</p>` : ''}
+          </div>`;
+      }).join('');
+      document.getElementById('quiz-score').textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['topics-panel', 'formulas-panel', 'colors-panel', 'quiz-panel'].forEach((id) => document.getElementById(id).classList.add('hidden'));
+      if (tab === 'formulas') document.getElementById('formulas-panel').classList.remove('hidden');
+      else if (tab === 'colors') document.getElementById('colors-panel').classList.remove('hidden');
+      else if (tab === 'quiz') { document.getElementById('quiz-panel').classList.remove('hidden'); renderQuiz(); }
+      else { document.getElementById('topics-panel').classList.remove('hidden'); renderTopics(); }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-teal-600 transition'
+          : 'tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition';
+      });
+    }
+
+    // =========================================================================
+    // 5. EVENTS & STANDALONE EXPORT
+    // =========================================================================
+    document.getElementById('category-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    document.getElementById('topics-container').addEventListener('click', (e) => {
+      const mBtn = e.target.closest('[data-mastery-id]');
+      if (mBtn) {
+        const id = mBtn.dataset.masteryId;
+        mastery[id] = mastery[id] === 'mastered' ? 'inprogress' : 'mastered';
+        persistState(); updateMasteryUI(); renderTopics();
+        return;
+      }
+      const trig = e.target.closest('.accordion-trigger');
+      if (trig) {
+        const card = trig.closest('.accordion-item');
+        const next = card.getAttribute('data-open') === 'true' ? 'false' : 'true';
+        card.setAttribute('data-open', next);
+        trig.setAttribute('aria-expanded', next);
+      }
+    });
+
+    document.getElementById('quiz-container').addEventListener('click', (e) => {
+      const opt = e.target.closest('.quiz-opt');
+      if (!opt) return;
+      quizAnswers[opt.dataset.qid] = Number(opt.dataset.oidx);
+      persistState(); renderQuiz();
+    });
+
+    document.getElementById('quiz-reset-btn').addEventListener('click', () => {
+      quizAnswers = {}; persistState(); renderQuiz();
+    });
+
+    const searchInput = document.getElementById('search-input');
+    const clearSearch = document.getElementById('clear-search');
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearch.classList.toggle('hidden', !searchQuery);
+      renderTopics(); renderTables();
+    });
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = ''; searchQuery = ''; clearSearch.classList.add('hidden');
+      renderTopics(); renderTables();
+    });
+
+    document.getElementById('expand-all-btn').addEventListener('click', () => {
+      allExpanded = true;
+      document.querySelectorAll('.accordion-item').forEach((c) => c.setAttribute('data-open', 'true'));
+    });
+    document.getElementById('collapse-all-btn').addEventListener('click', () => {
+      allExpanded = false;
+      document.querySelectorAll('.accordion-item').forEach((c) => c.setAttribute('data-open', 'false'));
+    });
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      mastery = {}; quizAnswers = {}; persistState(); updateMasteryUI(); renderTopics(); renderQuiz();
+    });
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+    document.getElementById('theme-toggle-desktop').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+    document.getElementById('theme-toggle-mobile').addEventListener('click', () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
+
+    document.getElementById('color-filter-pills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.color-pill');
+      if (!btn) return;
+      const filter = btn.dataset.colorFilter;
+      document.querySelectorAll('.color-pill').forEach((el) => {
+        el.className = el === btn
+          ? 'color-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 text-white transition'
+          : 'color-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition';
+      });
+      document.querySelectorAll('.color-table-card').forEach((card) => {
+        card.classList.toggle('hidden', filter !== 'all' && card.dataset.colorSection !== filter);
+      });
+    });
+
+    // Modal & Export Handlers
+    const deployModal = document.getElementById('deploy-modal');
+    const feedbackEl = document.getElementById('export-feedback');
+    document.getElementById('open-deploy-btn').addEventListener('click', () => {
+      deployModal.classList.remove('hidden'); deployModal.classList.add('flex');
+    });
+    document.getElementById('close-deploy-btn').addEventListener('click', () => {
+      deployModal.classList.add('hidden'); deployModal.classList.remove('flex');
+    });
+    deployModal.addEventListener('click', (e) => {
+      if (e.target === deployModal) { deployModal.classList.add('hidden'); deployModal.classList.remove('flex'); }
+    });
+
+    function getStandaloneHtml() {
+      return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    }
+
+    document.getElementById('download-html-btn').addEventListener('click', () => {
+      try {
+        const blob = new Blob([getStandaloneHtml()], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'hkdse-chemistry-portal.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        feedbackEl.textContent = 'Downloaded hkdse-chemistry-portal.html — ready for GitHub Pages, Cloudflare Pages, or Netlify.';
+        feedbackEl.classList.remove('hidden');
+      } catch (err) {
+        feedbackEl.textContent = 'Download blocked in this sandbox; use "Copy HTML Source" instead.';
+        feedbackEl.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('copy-html-btn').addEventListener('click', () => {
+      const html = getStandaloneHtml();
+      const ta = document.createElement('textarea');
+      ta.value = html;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch {}
+      ta.remove();
+
+      if (copied) {
+        document.getElementById('copy-html-label').textContent = 'Copied!';
+        feedbackEl.textContent = 'HTML source copied to clipboard. Paste into index.html to deploy.';
+        feedbackEl.classList.remove('hidden');
+        setTimeout(() => { document.getElementById('copy-html-label').textContent = 'Copy HTML Source'; }, 2000);
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(html).then(() => {
+          feedbackEl.textContent = 'HTML source copied to clipboard.';
+          feedbackEl.classList.remove('hidden');
+        });
+      }
+    });
+
+    updateMasteryUI();
+    renderTopics();
+    renderTables();
+    renderQuiz();
+  </script>
+</body>
+</html>
